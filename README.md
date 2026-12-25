@@ -37,3 +37,4 @@ Puis exécuter :
 - [Guide d'installation et d'exécution des tests](docs/qualite/guide-installation-et-tests.md)
 - [Rapport qualité de Cédric](docs/qualite/rapport-cedric.md)
 - [Registre des anomalies et limites](docs/qualite/anomalies-et-limites.md)
+- [Inventaire des dépendances du cœur métier](docs/qualite/dependances.txt)
