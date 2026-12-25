@@ -12,20 +12,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: fasotontine
-          POSTGRES_PASSWORD: fasotontine
-          POSTGRES_DB: fasotontine
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd "pg_isready -U fasotontine -d fasotontine"
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     env:
       FASOTONTINE_TEST_DB_URL: jdbc:postgresql://localhost:5432/fasotontine_test
       FASOTONTINE_TEST_DB_USER: fasotontine
@@ -40,7 +26,22 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
+      - name: Démarrer PostgreSQL avec Docker Compose
+        run: docker compose up -d
+      - name: Attendre que PostgreSQL soit prêt
+        run: |
+          for i in $(seq 1 30); do
+            if docker compose exec -T base pg_isready -U fasotontine -d fasotontine; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs base
+          exit 1
       - name: Créer la base dédiée aux tests d'intégration
-        run: psql -h localhost -U fasotontine -d fasotontine -c "CREATE DATABASE fasotontine_test"
+        run: docker compose exec -T base createdb -U fasotontine fasotontine_test
       - name: Compiler et exécuter les vérifications
         run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Arrêter Docker Compose et supprimer les données de test
+        if: always()
+        run: docker compose down -v
