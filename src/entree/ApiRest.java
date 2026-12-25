@@ -60,8 +60,10 @@ public class ApiRest {
         app.post("/api/connexion", ctx -> {
             Connexion c = corps(ctx, Connexion.class);
             String telephone = s.auth().connecter(c.telephone(), c.pin());
+            Instant maintenant = Instant.now();
+            jetons.entrySet().removeIf(entree -> !entree.getValue().expiration().isAfter(maintenant));
             String jeton = UUID.randomUUID().toString();
-            jetons.put(jeton, new Jeton(telephone, Instant.now().plus(Duration.ofHours(8))));
+            jetons.put(jeton, new Jeton(telephone, maintenant.plus(Duration.ofHours(8))));
             repondre(ctx, Map.of("jeton", jeton));
         });
         app.post("/api/ussd", ctx -> {
@@ -159,7 +161,11 @@ public class ApiRest {
     private String telephone(Echange ctx) {
         String entete = ctx.header("Authorization");
         Jeton jeton = entete != null && entete.startsWith("Bearer ") ? jetons.get(entete.substring(7)) : null;
-        if (jeton == null || jeton.expiration().isBefore(Instant.now())) {
+        if (jeton != null && !jeton.expiration().isAfter(Instant.now())) {
+            jetons.remove(entete.substring(7), jeton);
+            jeton = null;
+        }
+        if (jeton == null) {
             throw new AccesRefuse("RG11", "Connectez-vous d'abord.");
         }
         return jeton.telephone();
