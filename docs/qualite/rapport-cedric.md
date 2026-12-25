@@ -74,7 +74,7 @@ Sur le runner Linux propre, la CI a réussi à :
 - démarrer l'application avec `lancer.sh` et obtenir une réponse HTTP 200 sur `/connexion` ;
 - arrêter Docker Compose et supprimer le volume de données de test.
 
-Une recette Windows GitHub Actions est ajoutée pour installer PostgreSQL, exécuter `test.bat` et vérifier le lancement par `lancer.bat`. **Au moment de cette mise à jour, le job Windows est encore en cours ; aucun résultat Windows positif n'est revendiqué ici.** Le résultat sera consigné après sa fin.
+Le job Windows GitHub Actions a également réussi sur le commit `377bea9df96f98a819474b9a62ef9ea0e161e7f6` (run **51847106460**). Le runner Windows a démarré PostgreSQL 17 préinstallé, exécuté `test.bat` avec `BUILD SUCCESS`, puis lancé l'application via `lancer.bat` ; la page `/connexion` a répondu HTTP 200. Les rapports Windows confirment eux aussi 82 tests, 80 réussis, 2 ignorés, 0 échec et 0 erreur.
 
 ## 6. Essais encore non réalisés ou bloqués
 
