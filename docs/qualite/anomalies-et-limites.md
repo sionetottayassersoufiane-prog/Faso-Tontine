@@ -3,34 +3,36 @@
 **Mise à jour : 25 décembre 2026**  
 **Responsable qualité :** Cédric Kaboré
 
-Ce registre distingue les risques déjà mentionnés dans le rapport initial des essais que l'équipe n'a pas encore exécutés. Aucun de ces points ne doit être présenté comme un défaut reproduit sans preuve.
+Ce registre distingue les risques signalés dans le rapport initial, les anomalies reproduites et les vérifications qui restent à effectuer. Un contrôle automatisé sur runner CI ne vaut pas recette physique.
 
-| ID | Point à suivre | Nature | État | Action attendue |
+| ID | Point à suivre | Nature | État vérifié | Action attendue |
 |---|---|---|---|---|
-| Q-01 | Pas de vérification du numéro par SMS lors de la création du compte ; les notifications sont simulées. | Risque fonctionnel/sécurité | Signalé dans le rapport fourni, non retesté | Définir un parcours de vérification du numéro avant usage réel. |
-| Q-02 | Première création d'un compte sans PIN initial : risque qu'une personne connaissant le numéro réserve le compte avant son titulaire. | Risque sécurité | Signalé dans le rapport fourni, non retesté | Exiger une preuve de possession du numéro ou un mécanisme d'activation contrôlé. |
-| Q-03 | Sessions conservées en mémoire. | Limite technique | Signalée, non retestée | Évaluer persistance, expiration et comportement en redémarrage. |
-| Q-04 | HTTPS non intégré dans la configuration fournie. | Limite sécurité/déploiement | Signalée, non retestée | Déployer derrière un reverse proxy TLS avant exposition réseau. |
-| Q-05 | Pas de pool de connexions PostgreSQL. | Limite technique | Signalée, non retestée | Évaluer l'ajout d'un pool et les limites de connexions. |
-| Q-06 | Parcours USSD multi-tontines avec un écran supplémentaire de sélection. | Comportement UX connu | Signalé, non retesté | Vérifier la longueur des réponses et la cohérence de la session. |
-| Q-07 | Scripts Windows `lancer.bat` et `test.bat` non essayés sur une machine Windows propre. | Recette manuelle manquante | À tester | Exécuter le guide sur une installation neuve et consigner chaque blocage. |
-| Q-08 | Démarrage Docker/PostgreSQL et tests d'intégration non validés manuellement. | Recette manuelle manquante | À tester | Exécuter `docker compose up -d`, créer la base de test et lancer `test.sh` ou `test.bat`. |
-| Q-09 | QR code de reçu non photographié et relu avec un vrai téléphone. | Recette manuelle manquante | À tester | Générer un reçu, photographier le QR et importer/lire l'image avec un téléphone réel. |
-| Q-10 | Montée en charge et macOS non testés. | Limite de validation | À tester | Définir un protocole de charge et exécuter la recette sur macOS. |
-| Q-11 | Le générateur PDF charge /polices/DejaVuSans.ttf et /polices/DejaVuSans-Bold.ttf, mais le dépôt ne contient que src/ressources/polices/LICENCE.txt. PDType0Font.load reçoit donc un flux nul et déclenche une NullPointerException. | Anomalie bloquante de ressource dans src/sortie/PdfRecu.java | Reproduite en CI le 25/12/2026 ; non corrigée dans ce lot | L’équipe responsable de la sortie PDF doit ajouter les deux polices autorisées (avec leurs licences) ou utiliser des polices intégrées disponibles, puis réactiver les deux essais PDF/QR actuellement conditionnés. |
+| Q-01 | Pas de vérification du numéro par SMS lors de la création du compte ; les notifications sont simulées. | Risque fonctionnel/sécurité | Signalé dans le rapport fourni, non retesté dans cette contribution | Définir un parcours de vérification du numéro avant usage réel. |
+| Q-02 | Première création d'un compte sans PIN initial : risque qu'une personne connaissant le numéro réserve le compte avant son titulaire. | Risque sécurité | Signalé dans le rapport fourni, non retesté dans cette contribution | Exiger une preuve de possession du numéro ou un mécanisme d'activation contrôlé. |
+| Q-03 | Sessions conservées en mémoire. | Limite technique | Signalée, non retestée spécifiquement | Évaluer persistance, expiration et comportement en redémarrage. |
+| Q-04 | HTTPS non intégré dans la configuration fournie. | Limite sécurité/déploiement | Signalée, non retestée spécifiquement | Déployer derrière un reverse proxy TLS avant exposition réseau. |
+| Q-05 | Pas de pool de connexions PostgreSQL. | Limite technique | Signalée, non retestée spécifiquement | Évaluer l'ajout d'un pool et les limites de connexions. |
+| Q-06 | Parcours USSD multi-tontines avec un écran supplémentaire de sélection. | Comportement UX connu | Signalé ; les tests USSD automatisés du lot passent, mais l'ergonomie opérateur n'a pas fait l'objet d'une recette réelle | Vérifier la longueur des réponses et la cohérence de la session sur un opérateur réel. |
+| Q-07 | Recette sur une machine Windows physique neuve. | Recette manuelle manquante | Les scripts `test.bat` et `lancer.bat` ont réussi sur un runner Windows GitHub Actions ; recette physique non réalisée | Exécuter le guide sur un poste Windows neuf et consigner les éventuels blocages. |
+| Q-08 | Démarrage Docker/PostgreSQL et tests d'intégration. | Vérification d'intégration | Validés en CI Linux : Docker Compose, base dédiée, `test.sh`, scénario PostgreSQL ; Windows `test.bat` réussi avec PostgreSQL 17 préinstallé | Une recette manuelle sur poste utilisateur reste souhaitable. |
+| Q-09 | QR de reçu photographié et relu avec un vrai téléphone. | Recette manuelle manquante | Non réalisé ; les tests automatisés QR indépendants du PDF passent | Après résolution de Q-11 sur la branche testée, générer un reçu, photographier le QR et importer/lire l'image avec un téléphone réel. |
+| Q-10 | Montée en charge et macOS. | Limite de validation | Non testés | Définir un protocole de charge et exécuter la recette sur macOS. |
+| Q-11 | Le générateur PDF charge `/polices/DejaVuSans.ttf` et `/polices/DejaVuSans-Bold.ttf`. Ces ressources sont absentes de la branche de la PR #3 et de sa branche cible `feature/nandja-lot-entree-auth-notifications`, ce qui provoque une `NullPointerException` dans `PDType0Font.load`. | Anomalie bloquante de ressource dans `src/sortie/PdfRecu.java` | Reproduite sur la branche testée ; les deux tests PDF sont explicitement ignorés. Les deux fichiers de police ont depuis été ajoutés à `main` par le commit `d49db81254d4a318e09e8afe88f0ef08ef4e1fc4`, mais ce commit n'est pas présent dans la branche cible de la PR #3. | Faire intégrer la correction de polices à la branche cible, puis réactiver et exécuter les deux tests PDF/QR avant de considérer Q-11 comme résolue dans cette PR. |
 
-## Résultats de tests connus
+## Résultats des tests automatisés
 
-- Le lot de Cédric ajoute trois tests RG01 et la CI Maven a réussi sur le commit correspondant.
-- Deux tests d'architecture/cloisonnement du dossier de test ont été ajoutés sur la branche de Cédric ; leur validation dépend de l'exécution CI associée.
-- Le dossier ZIP contient 53 annotations `@Test` dans huit classes de test, plus deux classes d'assistance. Le total se reconstitue ainsi : 1 + 2 + 8 + 6 + 7 + 5 + 23 + 1 = 53. L'écart ancien de 52 venait d'un comptage erroné de 22 au lieu de 23 annotations dans ReglesDeGestionTest.java ; la 23e est unMembreNeVoitPasLesNumerosDesAutres.
-- Les 53 tests du ZIP ne sont pas encore tous portés dans le dépôt actuel. La réussite de la CI ne prouve donc pas leur exécution.
+- Le ZIP personnel contient exactement 53 annotations `@Test` dans huit classes, ainsi que deux classes d'assistance. Le total est : 1 + 2 + 8 + 6 + 7 + 5 + 23 + 1 = 53. La 23e méthode de `ReglesDeGestionTest.java` est `unMembreNeVoitPasLesNumerosDesAutres`.
+- Un test QR autonome supplémentaire a été ajouté ; les classes issues du ZIP comptent donc 54 méthodes de test après cet ajout.
+- Trois tests personnels RG01 sont également présents.
+- La branche comporte 25 tests préexistants de l'équipe (authentification/autorisations, sécurité HTML et service de notifications).
+- La dernière exécution GitHub Actions vérifiée, run **51847480535**, s'est terminée avec succès sur Linux et Windows : **82 tests, 80 réussis, 2 ignorés explicitement, 0 échec et 0 erreur**.
+- Les deux tests ignorés sont `FasoVerifyTest.lePdfEstUnA5DontLeQrSeRelit` et `PagesWebIT.unRecuSeTelechargeEtSeVerifieParImage`. Ils ne sont pas comptés comme réussis.
+- Le scénario d'intégration Song-Taaba avec PostgreSQL a réussi. Les scripts Linux et Windows ont également démarré l'application et obtenu HTTP 200 sur `/connexion`.
 
 ## Règle de clôture
 
-Un point ne passe à « corrigé » ou « validé » qu'après une reproduction documentée, un correctif si nécessaire et une nouvelle exécution du test concerné. Les essais dépendant d'un téléphone ou d'une machine Windows doivent être accompagnés d'une preuve de recette datée.
+Un point ne passe à « corrigé » ou « validé » qu'après une reproduction documentée, un correctif intégré dans la branche concernée et une nouvelle exécution du test. Les essais dépendant d'un téléphone ou d'une machine physique doivent être accompagnés d'une preuve de recette datée.
 
+## Reproduction de Q-11
 
-## Reproduction Q-11
-
-La CI a compilé les sources et exécuté les tests unitaires. Le test FasoVerifyTest.lePdfEstUnA5DontLeQrSeRelit a échoué dans PdfRecu.police parce que la ressource DejaVu attendue est absente. Le dépôt contient uniquement le fichier de licence dans src/ressources/polices. Ce défaut est dans la contribution de génération PDF du projet, pas dans les assertions métier du testeur. Pour ne pas masquer le problème ni bloquer les autres suites, les deux cas dépendant du rendu PDF sont explicitement ignorés tant que les polices ne sont pas livrées ; un test QR indépendant du PDF vérifie néanmoins le codage et le décodage du contenu QR.
+Sur la branche de la PR #3, le test PDF a reproduit l'absence de flux de police dans `PdfRecu.police`. Pour ne pas masquer ce défaut ni bloquer les autres suites, les deux cas dépendant du rendu PDF sont explicitement ignorés tant que les ressources ne sont pas disponibles dans cette branche. Le test QR indépendant du PDF vérifie néanmoins le codage et le décodage du contenu QR. Le commit de correction existe sur `main`, mais la PR #3 cible une autre branche ; la correction n'est donc pas encore présente dans son environnement de test.
