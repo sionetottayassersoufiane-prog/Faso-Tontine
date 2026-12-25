@@ -40,8 +40,8 @@ jobs:
           exit 1
       - name: Créer la base dédiée aux tests d'intégration
         run: docker compose exec -T base createdb -U fasotontine fasotontine_test
-      - name: Compiler et exécuter les vérifications
-        run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Compiler et exécuter les vérifications via test.sh
+        run: ./test.sh
       - name: Vérifier le démarrage sur un runner propre
         run: |
           export FASOTONTINE_DB_URL=jdbc:postgresql://localhost:5432/fasotontine
