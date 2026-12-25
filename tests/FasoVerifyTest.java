@@ -1,7 +1,6 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import domaine.modele.*;
 import java.util.List;
@@ -127,9 +126,6 @@ class FasoVerifyTest {
 
     @Test
     void lePdfEstUnA5DontLeQrSeRelit() throws Exception {
-        assumeTrue(getClass().getResource("/polices/DejaVuSans.ttf") != null
-                        && getClass().getResource("/polices/DejaVuSans-Bold.ttf") != null,
-                "PDF non testable : les deux polices DejaVu attendues par PdfRecu sont absentes du dépôt.");
         long salif = ouvrirCycle();
         m.cotisations.enregistrer(m.tontine, m.presidente, salif, 1);
         Recu r = m.recusEmis.get(0);
