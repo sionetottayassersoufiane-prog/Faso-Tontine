@@ -42,6 +42,24 @@ jobs:
         run: docker compose exec -T base createdb -U fasotontine fasotontine_test
       - name: Compiler et exécuter les vérifications
         run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Vérifier le démarrage sur un runner propre
+        run: |
+          export FASOTONTINE_DB_URL=jdbc:postgresql://localhost:5432/fasotontine
+          export FASOTONTINE_DB_USER=fasotontine
+          export FASOTONTINE_DB_PASSWORD=fasotontine
+          export PORT=7071
+          timeout 90s ./lancer.sh > /tmp/fasotontine-lancer.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://localhost:7071/connexion >/dev/null; then
+              echo "Application démarrée et page de connexion accessible."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/fasotontine-lancer.log
+          exit 1
       - name: Arrêter Docker Compose et supprimer les données de test
         if: always()
         run: docker compose down -v
