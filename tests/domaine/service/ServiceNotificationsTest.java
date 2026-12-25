@@ -46,6 +46,35 @@ class ServiceNotificationsTest {
     }
 
     @Test
+    void respecteLeCanalPrefereDuMembreAvantLOrdreDeConfiguration() {
+        FileMessages file = new FileMessages(messageInitial());
+        Canal sms = new Canal("SMS", true, false);
+        Canal email = new Canal("EMAIL", true, false);
+        Membre membreEmail = MEMBRE.avecPreference("EMAIL", MEMBRE.email());
+        ServiceNotifications service = service(file, List.of(sms, email), membreEmail);
+
+        assertEquals(1, service.traiterFile());
+        assertEquals("EMAIL", file.message.canalUtilise());
+        assertEquals(0, sms.appels.get());
+        assertEquals(1, email.appels.get());
+    }
+
+    @Test
+    void marqueEnEchecUnMessageLorsquAucunCanalNePeutJoindreLeMembre() {
+        FileMessages file = new FileMessages(messageInitial());
+        Canal sms = new Canal("SMS", true, false, false);
+        Canal email = new Canal("EMAIL", true, false, false);
+        ServiceNotifications service = service(file, List.of(sms, email));
+
+        assertEquals(0, service.traiterFile());
+        assertEquals(StatutMessage.ECHEC, file.message.statut());
+        assertEquals(1, file.message.tentatives());
+        assertEquals("", file.message.canalUtilise());
+        assertEquals(0, sms.appels.get());
+        assertEquals(0, email.appels.get());
+    }
+
+    @Test
     void marqueLeMessageEnEchecApresTroisTentatives() {
         FileMessages file = new FileMessages(messageInitial());
         Canal sms = new Canal("SMS", false, false);
@@ -81,14 +110,18 @@ class ServiceNotificationsTest {
     }
 
     private static ServiceNotifications service(FileMessages file, List<Notificateur> canaux) {
+        return service(file, canaux, MEMBRE);
+    }
+
+    private static ServiceNotifications service(FileMessages file, List<Notificateur> canaux, Membre membreCible) {
         DepotMembres membres = new DepotMembres() {
             @Override public Membre ajouter(Membre membre) { return membre; }
             @Override public void modifier(Membre membre) { }
             @Override public Optional<Membre> trouver(long id) {
-                return id == MEMBRE.id() ? Optional.of(MEMBRE) : Optional.empty();
+                return id == membreCible.id() ? Optional.of(membreCible) : Optional.empty();
             }
-            @Override public List<Membre> deLaTontine(long tontineId) { return List.of(MEMBRE); }
-            @Override public List<Membre> parTelephone(String telephone) { return List.of(MEMBRE); }
+            @Override public List<Membre> deLaTontine(long tontineId) { return List.of(membreCible); }
+            @Override public List<Membre> parTelephone(String telephone) { return List.of(membreCible); }
         };
         Transaction transaction = new Transaction() {
             @Override public <T> T executer(Supplier<T> action) { return action.get(); }
@@ -129,15 +162,21 @@ class ServiceNotificationsTest {
         private final String nom;
         private final boolean resultat;
         private final boolean exception;
+        private final boolean eligible;
         private final AtomicInteger appels = new AtomicInteger();
 
         private Canal(String nom, boolean resultat, boolean exception) {
+            this(nom, resultat, exception, true);
+        }
+
+        private Canal(String nom, boolean resultat, boolean exception, boolean eligible) {
             this.nom = nom;
             this.resultat = resultat;
             this.exception = exception;
+            this.eligible = eligible;
         }
         @Override public String canal() { return nom; }
-        @Override public boolean peutJoindre(Membre membre) { return true; }
+        @Override public boolean peutJoindre(Membre membre) { return eligible; }
         @Override public boolean envoyer(Membre membre, String texte) {
             appels.incrementAndGet();
             if (exception) throw new IllegalStateException("Canal indisponible");
