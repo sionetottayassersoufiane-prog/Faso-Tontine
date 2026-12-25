@@ -63,3 +63,64 @@ jobs:
       - name: Arrêter Docker Compose et supprimer les données de test
         if: always()
         run: docker compose down -v
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+      - name: Installer Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Installer PostgreSQL 16
+        shell: powershell
+        run: choco install postgresql16 --yes --no-progress --params "'/Password:fasotontine /Port:5432'"
+      - name: Préparer les bases PostgreSQL de test
+        shell: powershell
+        run: |
+          $service = Get-Service -Name 'postgresql*' | Select-Object -First 1
+          if ($null -eq $service) { throw "Service PostgreSQL introuvable." }
+          if ($service.Status -ne 'Running') { Start-Service -Name $service.Name }
+          $env:PGPASSWORD = 'fasotontine'
+          $psql = "$env:ProgramFiles\PostgreSQL\16\bin\psql.exe"
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE fasotontine LOGIN PASSWORD 'fasotontine';"
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine OWNER fasotontine;"
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine_test OWNER fasotontine;"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exécuter test.bat sur Windows
+        shell: powershell
+        env:
+          FASOTONTINE_TEST_DB_URL: jdbc:postgresql://localhost:5432/fasotontine_test
+          FASOTONTINE_TEST_DB_USER: fasotontine
+          FASOTONTINE_TEST_DB_PASSWORD: fasotontine
+        run: |
+          cmd /c test.bat
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Vérifier lancer.bat sur Windows
+        shell: powershell
+        env:
+          FASOTONTINE_DB_URL: jdbc:postgresql://localhost:5432/fasotontine
+          FASOTONTINE_DB_USER: fasotontine
+          FASOTONTINE_DB_PASSWORD: fasotontine
+          PORT: "7071"
+        run: |
+          $process = Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "lancer.bat" -WorkingDirectory $PWD -PassThru -WindowStyle Hidden
+          $accessible = $false
+          try {
+            for ($i = 0; $i -lt 45; $i++) {
+              try {
+                $response = Invoke-WebRequest -Uri "http://localhost:7071/connexion" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $accessible = $true; break }
+              } catch {
+                Start-Sleep -Seconds 2
+              }
+            }
+            if (-not $accessible) { throw "La page de connexion n'est pas accessible après lancer.bat." }
+            Write-Host "Application démarrée et page de connexion accessible sur Windows."
+          } finally {
+            cmd /c "taskkill /T /F /PID $($process.Id)" | Out-Null
+          }
