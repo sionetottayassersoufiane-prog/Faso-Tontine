@@ -17,14 +17,20 @@ Ce registre distingue les risques déjà mentionnés dans le rapport initial des
 | Q-08 | Démarrage Docker/PostgreSQL et tests d'intégration non validés manuellement. | Recette manuelle manquante | À tester | Exécuter `docker compose up -d`, créer la base de test et lancer `test.sh` ou `test.bat`. |
 | Q-09 | QR code de reçu non photographié et relu avec un vrai téléphone. | Recette manuelle manquante | À tester | Générer un reçu, photographier le QR et importer/lire l'image avec un téléphone réel. |
 | Q-10 | Montée en charge et macOS non testés. | Limite de validation | À tester | Définir un protocole de charge et exécuter la recette sur macOS. |
+| Q-11 | Le générateur PDF charge /polices/DejaVuSans.ttf et /polices/DejaVuSans-Bold.ttf, mais le dépôt ne contient que src/ressources/polices/LICENCE.txt. PDType0Font.load reçoit donc un flux nul et déclenche une NullPointerException. | Anomalie bloquante de ressource dans src/sortie/PdfRecu.java | Reproduite en CI le 25/12/2026 ; non corrigée dans ce lot | L’équipe responsable de la sortie PDF doit ajouter les deux polices autorisées (avec leurs licences) ou utiliser des polices intégrées disponibles, puis réactiver les deux essais PDF/QR actuellement conditionnés. |
 
 ## Résultats de tests connus
 
 - Le lot de Cédric ajoute trois tests RG01 et la CI Maven a réussi sur le commit correspondant.
 - Deux tests d'architecture/cloisonnement du dossier de test ont été ajoutés sur la branche de Cédric ; leur validation dépend de l'exécution CI associée.
-- Le dossier ZIP contient 53 annotations `@Test` dans huit classes de test, plus deux classes d'assistance. Ce chiffre est un inventaire statique ; il ne constitue pas un décompte d'exécution Maven.
+- Le dossier ZIP contient 53 annotations `@Test` dans huit classes de test, plus deux classes d'assistance. Le total se reconstitue ainsi : 1 + 2 + 8 + 6 + 7 + 5 + 23 + 1 = 53. L'écart ancien de 52 venait d'un comptage erroné de 22 au lieu de 23 annotations dans ReglesDeGestionTest.java ; la 23e est unMembreNeVoitPasLesNumerosDesAutres.
 - Les 53 tests du ZIP ne sont pas encore tous portés dans le dépôt actuel. La réussite de la CI ne prouve donc pas leur exécution.
 
 ## Règle de clôture
 
 Un point ne passe à « corrigé » ou « validé » qu'après une reproduction documentée, un correctif si nécessaire et une nouvelle exécution du test concerné. Les essais dépendant d'un téléphone ou d'une machine Windows doivent être accompagnés d'une preuve de recette datée.
+
+
+## Reproduction Q-11
+
+La CI a compilé les sources et exécuté les tests unitaires. Le test FasoVerifyTest.lePdfEstUnA5DontLeQrSeRelit a échoué dans PdfRecu.police parce que la ressource DejaVu attendue est absente. Le dépôt contient uniquement le fichier de licence dans src/ressources/polices. Ce défaut est dans la contribution de génération PDF du projet, pas dans les assertions métier du testeur. Pour ne pas masquer le problème ni bloquer les autres suites, les deux cas dépendant du rendu PDF sont explicitement ignorés tant que les polices ne sont pas livrées ; un test QR indépendant du PDF vérifie néanmoins le codage et le décodage du contenu QR.
