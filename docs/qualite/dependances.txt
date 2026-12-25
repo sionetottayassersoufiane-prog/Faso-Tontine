@@ -1,0 +1,25 @@
+Rapport jdeps du coeur (src/domaine), produit le 24/12/2026
+
+domaine -> java.base
+   domaine.modele                                     -> java.lang                                          java.base
+   domaine.modele                                     -> java.lang.invoke                                   java.base
+   domaine.modele                                     -> java.lang.runtime                                  java.base
+   domaine.modele                                     -> java.time                                          java.base
+   domaine.modele                                     -> java.util                                          java.base
+   domaine.port                                       -> domaine.modele                                     domaine
+   domaine.port                                       -> java.lang                                          java.base
+   domaine.port                                       -> java.lang.invoke                                   java.base
+   domaine.port                                       -> java.time                                          java.base
+   domaine.port                                       -> java.util                                          java.base
+   domaine.port                                       -> java.util.function                                 java.base
+   domaine.service                                    -> domaine.modele                                     domaine
+   domaine.service                                    -> domaine.port                                       domaine
+   domaine.service                                    -> java.lang                                          java.base
+   domaine.service                                    -> java.lang.invoke                                   java.base
+   domaine.service                                    -> java.lang.runtime                                  java.base
+   domaine.service                                    -> java.time                                          java.base
+   domaine.service                                    -> java.time.chrono                                   java.base
+   domaine.service                                    -> java.time.format                                   java.base
+   domaine.service                                    -> java.util                                          java.base
+   domaine.service                                    -> java.util.function                                 java.base
+   domaine.service                                    -> java.util.stream                                   java.base
