@@ -14,7 +14,7 @@ Le dossier personnel a été relu : instructions, guide d'installation, rapport 
 - `NotificationsTest.java`, `MenuUssdTest.java`, `FasoVerifyTest.java` ;
 - `PagesWebIT.java`, `ScenarioSongTaabaIT.java`.
 
-Les scripts `test.bat` et `test.sh`, le guide Markdown, le registre des anomalies, l'inventaire des dépendances et le présent rapport sont également publiés. Le README renvoie vers ces livrables.
+Les scripts `test.bat` et `test.sh`, le guide Markdown, le registre des anomalies, l'inventaire des dépendances, les sources LaTeX autonomes du guide et du rapport et le présent rapport sont également publiés. Les sources LaTeX ont été compilées avec pdfLaTeX ; les sources initiales du ZIP dépendaient de `preambule.tex` et `equipe.tex`, absents de l'archive. Le README renvoie vers ces livrables.
 
 ## 2. Écart entre 53 tests annoncés et 52 précédemment comptés
 

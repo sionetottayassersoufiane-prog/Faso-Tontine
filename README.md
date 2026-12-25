@@ -38,3 +38,4 @@ Puis exécuter :
 - [Rapport qualité de Cédric](docs/qualite/rapport-cedric.md)
 - [Registre des anomalies et limites](docs/qualite/anomalies-et-limites.md)
 - [Inventaire des dépendances du cœur métier](docs/qualite/dependances.txt)
+- [Sources LaTeX autonomes du guide et du rapport](docs/qualite/source/README.md)
