@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[margin=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{hyperref}
+\definecolor{codebg}{RGB}{245,247,250}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{codebg},frame=single,breaklines=true,columns=fullflexible}
+\title{FasoTontine -- Guide d'installation et d'exécution des tests}
+\date{25 décembre 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Dépôt :} \url{https://github.com/sionetottayassersoufiane-prog/Faso-Tontine}\\
+\textbf{Tableau Trello :} \url{https://trello.com/b/jbwMaKao/faso-tontine}
+\section{Prérequis}
+Installer un JDK 17 ou plus, Maven 3.8 ou plus et PostgreSQL 14 ou plus. Docker peut être utilisé à la place d'une installation PostgreSQL locale. Une connexion Internet est nécessaire au premier téléchargement des dépendances Maven.
+\section{Préparer les bases}
+Avec Docker Compose, depuis la racine du dépôt :
+\begin{lstlisting}
+docker compose up -d
+docker compose exec base createdb -U fasotontine fasotontine_test
+\end{lstlisting}
+Sans Docker, exécuter dans \texttt{psql} avec un compte administrateur :
+\begin{lstlisting}
+CREATE ROLE fasotontine LOGIN PASSWORD 'fasotontine';
+CREATE DATABASE fasotontine OWNER fasotontine;
+CREATE DATABASE fasotontine_test OWNER fasotontine;
+\end{lstlisting}
+\section{Démarrer l'application}
+Depuis le répertoire du projet :
+\begin{itemize}
+  \item Windows : lancer \texttt{lancer.bat} ;
+  \item Linux ou macOS : exécuter \texttt{./lancer.sh}.
+\end{itemize}
+Ouvrir ensuite \url{http://localhost:7070}. La variable d'environnement \texttt{PORT} permet de choisir un autre port.
+\section{Exécuter les tests}
+\begin{itemize}
+  \item Windows : \texttt{test.bat} ;
+  \item Linux ou macOS : \texttt{./test.sh} ;
+  \item commande Maven directe : \texttt{mvn --batch-mode --no-transfer-progress clean verify}.
+\end{itemize}
+Les tests d'intégration utilisent la base \texttt{fasotontine\_test}. Ils peuvent supprimer et recréer les tables de cette base. Ne jamais diriger les variables de connexion vers une base de production ou contenant des données à conserver.
+\section{Premiers parcours}
+Créer un compte depuis « Première connexion », créer une tontine, inscrire les membres et tirer l'ordre des tours. Les reçus sont accessibles depuis « Mes reçus » ; la présidence les contrôle dans « Vérifier un paiement ». Le menu USSD simulé utilise le code \texttt{*144*88\#}.
+\section{Limites de recette}
+La réussite des tests automatisés ne remplace pas une recette manuelle complète sur un poste physique. La lecture d'un QR photographié avec un vrai téléphone, macOS et les essais de montée en charge restent à réaliser. La génération PDF est actuellement bloquée par les polices DejaVu absentes du dépôt ; voir le registre des anomalies.
+\end{document}

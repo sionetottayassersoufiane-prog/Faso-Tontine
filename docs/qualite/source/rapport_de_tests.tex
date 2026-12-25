@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{booktabs,tabularx,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\title{FasoTontine -- Rapport qualité et rapport de tests}
+\author{Cédric Kaboré -- testeur et responsable qualité}
+\date{25 décembre 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Dépôt :} \url{https://github.com/sionetottayassersoufiane-prog/Faso-Tontine}\\
+\textbf{Branche :} \texttt{feature/cedric-qualite-tests} \qquad
+\textbf{PR :} \#3
+\section{Périmètre}
+Les dix fichiers Java du dossier personnel ont été intégrés : huit classes de tests et les aides \texttt{Memoire.java} et \texttt{JeuSongTaaba.java}. Trois tests personnels RG01 ont également été ajoutés. Un test QR indépendant du PDF complète la suite afin de vérifier le décodage QR sans masquer l'anomalie de rendu PDF.
+\section{Écart de comptage : 53 contre 52}
+Le ZIP contient exactement 53 annotations \texttt{@Test} : Architecture (1), Cloisonnement (2), FasoVerify (8 à l'origine), USSD (6), Notifications (7), Pages Web (5), Règles de gestion (23), Song-Taaba (1). L'ancien total de 52 provenait d'un comptage erroné de 22 au lieu de 23 dans \texttt{ReglesDeGestionTest.java}. La méthode comptée en plus est \texttt{unMembreNeVoitPasLesNumerosDesAutres}. Les deux classes \texttt{Memoire} et \texttt{JeuSongTaaba} sont des aides, sans annotation de test.
+\section{Résultats Maven}
+Les exécutions Linux et Windows ont terminé avec \textbf{BUILD SUCCESS}. Le rapport Maven réunit Surefire et Failsafe :
+\begin{center}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xrrr}
+\toprule
+\textbf{Suite} & \textbf{Exécutés} & \textbf{Réussis} & \textbf{Ignorés}\\
+\midrule
+Règles RG01 à RG11 & 23 & 23 & 0\\
+Tests personnels RG01 de Cédric & 3 & 3 & 0\\
+Notifications F6 & 7 & 7 & 0\\
+Menu USSD F10 & 6 & 6 & 0\\
+FasoVerify et QR & 9 & 8 & 1\\
+Architecture et cloisonnement & 3 & 3 & 0\\
+Scénario Song-Taaba PostgreSQL & 1 & 1 & 0\\
+Pages Web & 5 & 4 & 1\\
+Tests déjà présents sur la branche (authentification, autorisations, sécurité HTML, notifications) & 25 & 25 & 0\\
+\midrule
+\textbf{Total} & \textbf{82} & \textbf{80} & \textbf{2}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\noindent\textbf{Bilan :} 80 réussites, 2 ignorés explicitement, 0 échec et 0 erreur. Les deux tests ignorés sont les contrôles de rendu PDF dans \texttt{FasoVerifyTest} et \texttt{PagesWebIT}.
+\section{Environnements et scripts}
+\begin{itemize}
+  \item Linux : PostgreSQL démarré avec le \texttt{docker-compose.yml}, base de test créée, \texttt{test.sh} exécuté et \texttt{lancer.sh} démarré ; la page \texttt{/connexion} a répondu HTTP 200.
+  \item Windows : PostgreSQL 17 du runner démarré, \texttt{test.bat} exécuté avec succès et application démarrée par \texttt{lancer.bat} ; la page \texttt{/connexion} a répondu HTTP 200.
+  \item CI GitHub Actions : run \texttt{51847106460}, commit \texttt{377bea9df96f98a819474b9a62ef9ea0e161e7f6}, conclusion success pour les jobs Linux et Windows.
+\end{itemize}
+\section{Anomalie Q-11 : ressources PDF manquantes}
+\texttt{src/sortie/PdfRecu.java} charge \texttt{/polices/DejaVuSans.ttf} et \texttt{/polices/DejaVuSans-Bold.ttf}. Le dépôt ne contient que \texttt{src/ressources/polices/LICENCE.txt}. Le test PDF a reproduit une \texttt{NullPointerException} dans \texttt{PDType0Font.load}. Le composant PDF appartient à une autre contribution et n'a pas été modifié dans le lot du testeur. Les deux contrôles PDF restent ignorés jusqu'à l'ajout des polices autorisées. Le test QR autonome passe indépendamment du PDF.
+\section{Autres limites et recette manuelle}
+Les notifications SMS sont simulées ; les sessions restent en mémoire ; HTTPS et un pool de connexions ne sont pas intégrés ; le premier compte sans PIN initial présente un risque d'appropriation. Ces points sont conservés dans le registre des anomalies. La lecture d'un QR photographié avec un vrai téléphone, macOS, la montée en charge et une recette utilisateur complète sur poste physique restent à réaliser.
+\section{Conclusion}
+Les tests automatiques des règles métier, de l'authentification et des autorisations, des notifications, de l'USSD, des pages Web, du scénario PostgreSQL et de l'architecture ont été exécutés. La contribution est publiée dans la PR \#3, qui reste en brouillon à cause de Q-11 et de la recette QR physique. Aucune fusion n'a été effectuée ; Yasser conserve la validation finale.
+\end{document}
