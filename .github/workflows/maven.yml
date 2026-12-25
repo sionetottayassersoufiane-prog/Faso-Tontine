@@ -77,19 +77,19 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - name: Installer PostgreSQL 16
-        shell: powershell
-        run: choco install postgresql16 --yes --no-progress --params "'/Password:fasotontine /Port:5432'"
-      - name: Préparer les bases PostgreSQL de test
+      - name: Démarrer PostgreSQL préinstallé sur le runner Windows
         shell: powershell
         run: |
-          $service = Get-Service -Name 'postgresql*' | Select-Object -First 1
-          if ($null -eq $service) { throw "Service PostgreSQL introuvable." }
-          if ($service.Status -ne 'Running') { Start-Service -Name $service.Name }
-          $env:PGPASSWORD = 'fasotontine'
-          $psql = "$env:ProgramFiles\PostgreSQL\16\bin\psql.exe"
+          $service = Get-Service -Name 'postgresql-x64-17' -ErrorAction Stop
+          Set-Service -Name $service.Name -StartupType Manual
+          Start-Service -Name $service.Name
+          $env:PGPASSWORD = 'root'
+          $psql = "$env:ProgramFiles\PostgreSQL\17\bin\psql.exe"
+          if (-not (Test-Path $psql)) { throw "Client psql PostgreSQL 17 introuvable : $psql" }
           & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE fasotontine LOGIN PASSWORD 'fasotontine';"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine OWNER fasotontine;"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine_test OWNER fasotontine;"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Exécuter test.bat sur Windows
