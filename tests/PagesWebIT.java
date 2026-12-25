@@ -97,6 +97,9 @@ class PagesWebIT {
 
     @Test
     void unRecuSeTelechargeEtSeVerifieParImage() throws Exception {
+        assumeTrue(PagesWebIT.class.getResource("/polices/DejaVuSans.ttf") != null
+                        && PagesWebIT.class.getResource("/polices/DejaVuSans-Bold.ttf") != null,
+                "Recette PDF/QR Web bloquée : les polices DejaVu attendues par PdfRecu sont absentes du dépôt.");
         HttpClient presidence = connecte("70000001");
         String jeton = jeton(lire(presidence, "/t/1/cotisations").body());
         String page = envoyer(presidence, "/t/1/cotisations",
