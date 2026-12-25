@@ -9,7 +9,7 @@ import domaine.port.Horloge;
 import domaine.port.Notificateur;
 import domaine.port.Transaction;
 import domaine.service.Depots;
-import domaine.service.MenuUssd;
+import entree.MenuUssd;
 import domaine.service.ServiceAuthentification;
 import domaine.service.ServiceNotifications;
 import entree.Session;
