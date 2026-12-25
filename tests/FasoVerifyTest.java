@@ -1,9 +1,14 @@
 package tests;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import domaine.modele.*;
 import java.util.List;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import javax.imageio.ImageIO;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.rendering.PDFRenderer;
 import org.apache.pdfbox.text.PDFTextStripper;
@@ -96,7 +101,35 @@ class FasoVerifyTest {
     }
 
     @Test
+    void leQrCodeGenereEstLisibleIndependammentDuPdf() throws Exception {
+        String contenu = "FASOTONTINE|FT-TEST-1234";
+        QrZxing qr = new QrZxing();
+        boolean[][] matrice = qr.matrice(contenu);
+        int module = 8;
+        BufferedImage image = new BufferedImage(matrice.length * module, matrice.length * module,
+                BufferedImage.TYPE_INT_RGB);
+        Graphics2D dessin = image.createGraphics();
+        dessin.setColor(java.awt.Color.WHITE);
+        dessin.fillRect(0, 0, image.getWidth(), image.getHeight());
+        dessin.setColor(java.awt.Color.BLACK);
+        for (int y = 0; y < matrice.length; y++) {
+            for (int x = 0; x < matrice[y].length; x++) {
+                if (matrice[y][x]) {
+                    dessin.fillRect(x * module, y * module, module, module);
+                }
+            }
+        }
+        dessin.dispose();
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        ImageIO.write(image, "png", png);
+        assertEquals(contenu, qr.lire(png.toByteArray()).orElseThrow());
+    }
+
+    @Test
     void lePdfEstUnA5DontLeQrSeRelit() throws Exception {
+        assumeTrue(getClass().getResource("/polices/DejaVuSans.ttf") != null
+                        && getClass().getResource("/polices/DejaVuSans-Bold.ttf") != null,
+                "PDF non testable : les deux polices DejaVu attendues par PdfRecu sont absentes du dépôt.");
         long salif = ouvrirCycle();
         m.cotisations.enregistrer(m.tontine, m.presidente, salif, 1);
         Recu r = m.recusEmis.get(0);
