@@ -119,6 +119,24 @@ class VerificationsLotNandjaTest {
     }
 
     @Test
+    void changementPinInvalideLAncienCodeEtAccepteLeNouveau() {
+        authentification.creerCompte("70123456", "1234");
+        authentification.changerPin("70123456", "1234", "5678");
+
+        assertThrows(AccesRefuse.class, () -> authentification.connecter("70123456", "1234"));
+        assertEquals("70123456", authentification.connecter("70123456", "5678"));
+        assertEquals(0, comptes.get("70123456").echecs());
+    }
+
+    @Test
+    void changementPinRefuseUnNouveauCodeMalFormeSansModifierLeCompte() {
+        authentification.creerCompte("70123456", "1234");
+
+        assertThrows(RegleViolee.class, () -> authentification.changerPin("70123456", "1234", "12x4"));
+        assertEquals("70123456", authentification.connecter("70123456", "1234"));
+    }
+
+    @Test
     void hachagePbkdf2UtiliseUnSelEtVerifieLePin() {
         HacheurPbkdf2 hacheur = new HacheurPbkdf2();
         String empreinte = hacheur.hacher("1234");
