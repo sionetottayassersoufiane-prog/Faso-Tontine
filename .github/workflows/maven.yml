@@ -2,7 +2,7 @@ name: Vérification Maven
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feature/nandja-lot-entree-auth-notifications"]
   push:
     branches: [main, "feature/**"]
 
@@ -12,6 +12,25 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: fasotontine
+          POSTGRES_PASSWORD: fasotontine
+          POSTGRES_DB: fasotontine
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U fasotontine -d fasotontine"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      FASOTONTINE_TEST_DB_URL: jdbc:postgresql://localhost:5432/fasotontine_test
+      FASOTONTINE_TEST_DB_USER: fasotontine
+      FASOTONTINE_TEST_DB_PASSWORD: fasotontine
+      PGPASSWORD: fasotontine
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v5
@@ -21,5 +40,7 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
+      - name: Créer la base dédiée aux tests d'intégration
+        run: psql -h localhost -U fasotontine -d fasotontine -c "CREATE DATABASE fasotontine_test"
       - name: Compiler et exécuter les vérifications
         run: mvn --batch-mode --no-transfer-progress clean verify
