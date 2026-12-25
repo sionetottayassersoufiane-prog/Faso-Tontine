@@ -1,64 +1,90 @@
-# Rapport qualité — lot de Cédric
+# Rapport qualité — contribution de Cédric
 
-**Date de vérification : 25 décembre 2026**  
+**Date de mise à jour : 25 décembre 2026**  
 **Dépôt :** `sionetottayassersoufiane-prog/Faso-Tontine`  
 **Branche :** `feature/cedric-qualite-tests`  
 **Pull request :** #3
 
-## 1. Vérifications exécutées
+## 1. Périmètre et fichiers intégrés
 
-Le test personnel `tests/verification/VerificationsCedricTest.java` ajoute trois cas RG01 :
+Le dossier personnel a été relu : instructions, guide d'installation, rapport de tests, inventaire `jdeps`, scripts et dix fichiers Java. Les classes de tests et les deux classes d'assistance du ZIP sont maintenant présentes dans le dépôt :
 
-- un numéro de huit chiffres est accepté après suppression des espaces ;
-- un numéro trop court est rejeté ;
-- une valeur nulle est rejetée ;
-- les entrées invalides exposent le code `RG01`.
+- `ArchitectureTest.java`, `CloisonnementAdaptateursTest.java` ;
+- `ReglesDeGestionTest.java`, `Memoire.java`, `JeuSongTaaba.java` ;
+- `NotificationsTest.java`, `MenuUssdTest.java`, `FasoVerifyTest.java` ;
+- `PagesWebIT.java`, `ScenarioSongTaabaIT.java`.
 
-Deux fichiers de tests du ZIP ont aussi été portés :
+Les scripts `test.bat` et `test.sh`, le guide Markdown, le registre des anomalies, l'inventaire des dépendances et le présent rapport sont également publiés. Le README renvoie vers ces livrables.
 
-- `tests/ArchitectureTest.java` : 1 test sur l'indépendance du cœur métier ;
-- `tests/CloisonnementAdaptateursTest.java` : 2 tests sur la séparation des adaptateurs entrants et sortants.
+## 2. Écart entre 53 tests annoncés et 52 précédemment comptés
 
-La CI GitHub Actions `Vérification Maven` a réussi sur le commit `f1522cdece0005121e2e89f3abb4a1ef932c3b69` (run 51796089364). Cette exécution a installé Java 17, démarré PostgreSQL 16, créé la base dédiée `fasotontine_test`, puis terminé `mvn --batch-mode --no-transfer-progress clean verify` avec succès.
+Le comptage exact des annotations `@Test` dans les huit classes du ZIP donne **53** :
 
-La présence du service PostgreSQL dans la CI prépare les tests d'intégration, mais ne prouve pas que les tests d'intégration du ZIP ont été exécutés : leurs classes ne sont pas encore toutes dans cette branche.
-
-## 2. Inventaire du dossier ZIP
-
-Le comptage local des annotations `@Test` donne **53 occurrences** :
-
-| Fichier | Tests |
+| Classe | Annotations `@Test` |
 |---|---:|
-| `ArchitectureTest.java` | 1 |
-| `CloisonnementAdaptateursTest.java` | 2 |
-| `FasoVerifyTest.java` | 8 |
-| `MenuUssdTest.java` | 6 |
-| `NotificationsTest.java` | 7 |
-| `PagesWebIT.java` | 5 |
-| `ReglesDeGestionTest.java` | 23 |
-| `ScenarioSongTaabaIT.java` | 1 |
-| **Total** | **53** |
+| `ArchitectureTest` | 1 |
+| `CloisonnementAdaptateursTest` | 2 |
+| `FasoVerifyTest` | 8 à l'origine |
+| `MenuUssdTest` | 6 |
+| `NotificationsTest` | 7 |
+| `PagesWebIT` | 5 |
+| `ReglesDeGestionTest` | 23 |
+| `ScenarioSongTaabaIT` | 1 |
+| **Total du ZIP** | **53** |
 
-`Memoire.java` et `JeuSongTaaba.java` sont des classes d'assistance, pas des classes de tests.
+L'écart antérieur de 52 n'était pas un test manquant : il provenait d'un comptage erroné de **22 au lieu de 23** annotations dans `ReglesDeGestionTest.java`. La 23e méthode est `unMembreNeVoitPasLesNumerosDesAutres`. `Memoire.java` et `JeuSongTaaba.java` sont des aides de test, sans annotation `@Test`.
 
-À ce stade, les deux fichiers d'architecture/cloisonnement (3 tests) ont été portés. Les six autres classes de tests et les deux classes d'assistance restent à intégrer et à adapter si les API du dépôt ont évolué. Le total de 53 est un inventaire statique, pas un décompte d'exécution Maven.
+Pour isoler le contrôle QR du problème de police PDF, un test supplémentaire a été ajouté à `FasoVerifyTest`. La suite issue du ZIP comporte donc désormais 54 méthodes de test.
 
-## 3. Vérifications manuelles non réalisées
+## 3. Résultats Maven réellement obtenus
 
-Les essais suivants nécessitent des équipements ou environnements que cette exécution distante ne fournit pas :
+Exécution GitHub Actions sur le commit `a0eb3e89a419ebd9ee75b9dd06d4dd6794b1f4f0`, run **51846597167**, job Linux terminé avec **BUILD SUCCESS** :
 
-- installation sur une machine Windows neuve en suivant uniquement le guide ;
-- exécution réelle de `lancer.bat` et `test.bat` sous Windows ;
-- recette manuelle complète sur une base neuve ;
-- photographie d'un QR code de reçu et lecture/import avec un vrai téléphone ;
-- essais macOS et montée en charge.
+| Suite | Exécutés | Réussis | Ignorés |
+|---|---:|---:|---:|
+| Règles RG01 à RG11 et cas associés | 23 | 23 | 0 |
+| Tests personnels RG01 de Cédric | 3 | 3 | 0 |
+| Notifications F6 | 7 | 7 | 0 |
+| Menu USSD F10 | 6 | 6 | 0 |
+| Reçus et QR FasoVerify | 9 | 8 | 1 |
+| Architecture et cloisonnement | 3 | 3 | 0 |
+| Scénario Song-Taaba PostgreSQL | 1 | 1 | 0 |
+| Pages Web | 5 | 4 | 1 |
+| Tests déjà présents sur la branche : authentification/autorisations, sécurité HTML et service de notifications | 25 | 25 | 0 |
+| **Total Maven (Surefire + Failsafe)** | **82** | **80** | **2** |
 
-Les scripts shell ont été rendus exécutables dans Git. Les scripts Windows ne sont pas déclarés testés.
+**Bilan : 80 réussites, 2 tests ignorés explicitement, 0 échec, 0 erreur.** Les 2 tests ignorés sont les contrôles PDF dépendant des polices absentes : `FasoVerifyTest.lePdfEstUnA5DontLeQrSeRelit` et `PagesWebIT.unRecuSeTelechargeEtSeVerifieParImage`. Ils ne sont pas comptés comme réussis.
 
-## 4. Suite du travail
+Les tests exécutés couvrent notamment les règles métier, cotisations, pénalités, versements, authentification, verrouillage PIN, droits par rôle, notifications multicanales, sessions/CSRF, USSD, échappement HTML, scénario Song-Taaba, architecture et cloisonnement. Le scénario PostgreSQL complet a réussi.
 
-1. intégrer les six classes de tests restantes et les deux classes d'assistance du ZIP ;
-2. exécuter les 53 tests, y compris les tests PostgreSQL d'intégration ;
-3. relever les nombres réellement exécutés, réussis, échoués et ignorés depuis les rapports Maven ;
-4. réaliser la recette manuelle Windows et QR avec un téléphone, puis actualiser ce rapport et le registre des anomalies ;
-5. faire valider la PR avant toute fusion vers `main`.
+## 4. Anomalie détectée dans une autre contribution
+
+**Q-11 — génération PDF bloquée par des polices absentes.** `src/sortie/PdfRecu.java` charge `/polices/DejaVuSans.ttf` et `/polices/DejaVuSans-Bold.ttf`, mais le dépôt ne contient que `src/ressources/polices/LICENCE.txt`. Le premier essai PDF a reproduit une `NullPointerException` dans `PDType0Font.load`. Cette anomalie appartient au composant de génération PDF du projet ; elle est documentée dans `anomalies-et-limites.md` et n'a pas été corrigée dans le lot du testeur.
+
+Le test QR indépendant du PDF réussit. Les deux tests PDF restent ignorés tant que les ressources de police ne sont pas fournies ; il faudra les réactiver après correction de Q-11.
+
+## 5. Environnements vérifiés
+
+Sur le runner Linux propre, la CI a réussi à :
+
+- démarrer PostgreSQL avec le `docker-compose.yml` du projet ;
+- créer la base isolée `fasotontine_test` ;
+- exécuter le script `test.sh` ;
+- exécuter les tests PostgreSQL d'intégration ;
+- démarrer l'application avec `lancer.sh` et obtenir une réponse HTTP 200 sur `/connexion` ;
+- arrêter Docker Compose et supprimer le volume de données de test.
+
+Une recette Windows GitHub Actions est ajoutée pour installer PostgreSQL, exécuter `test.bat` et vérifier le lancement par `lancer.bat`. **Au moment de cette mise à jour, le job Windows est encore en cours ; aucun résultat Windows positif n'est revendiqué ici.** Le résultat sera consigné après sa fin.
+
+## 6. Essais encore non réalisés ou bloqués
+
+- photographie d'un QR de reçu avec un vrai téléphone et import de la photo : non réalisé ; la génération PDF est en outre bloquée par Q-11 ;
+- recette manuelle complète par un utilisateur sur une machine physique neuve : non réalisée ; les runners propres CI ne remplacent pas cette recette ;
+- macOS et montée en charge : non testés ;
+- correction de Q-11 et réexécution des deux contrôles PDF : en attente de la contribution responsable des polices.
+
+## 7. Conclusion et statut de la PR
+
+Les fichiers de tests du ZIP sont intégrés, les 53 annotations d'origine ont été retrouvées et exécutées sauf les deux cas PDF explicitement ignorés pour une anomalie de ressource du projet. Le contrôle QR indépendant, les tests métier, les notifications, l'USSD, les pages non PDF et le scénario PostgreSQL ont été exécutés.
+
+La PR #3 reste en brouillon tant que Q-11 et la recette physique QR ne sont pas levés. Elle n'a pas été fusionnée : Yasser conserve la validation et la fusion finales.
