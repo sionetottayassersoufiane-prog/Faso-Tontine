@@ -1,0 +1,43 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam backgroundColor white
+skinparam componentStyle uml2
+left to right direction
+package "Adaptateurs entrants — cible" {
+  [Pages web] as W
+  [API REST] as R
+  [Menu USSD] as U
+}
+package "Domaine — cœur" {
+  [Cas d'utilisation] as S
+  [Entités et règles] as E
+  rectangle "«interface»\nDépôts" as P1
+  rectangle "«interface»\nNotificateur" as P2
+  rectangle "«interface»\nServices techniques" as P3
+}
+package "Adaptateurs sortants" {
+  [PostgreSQL] as J
+  [SMS, WhatsApp,\ne-mail simulés] as N
+  [Horloge, paiement,\nPIN, tirage] as T
+  [Reçu PDF et QR] as V
+}
+W --> S
+R --> S
+U --> S
+S --> E
+S --> P1
+S --> P2
+S --> P3
+P1 <|.. J
+P2 <|.. N
+P3 <|.. T
+P3 <|.. V
+note bottom
+  Architecture cible issue du dossier de conception.
+  Les adaptateurs entrants ne sont pas tous présents
+  dans l'arborescence publiée au 26/12/2026.
+end note
+@enduml
