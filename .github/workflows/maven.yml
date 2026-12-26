@@ -2,9 +2,9 @@ name: Vérification Maven
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feature/nandja-lot-entree-auth-notifications"]
   push:
-    branches: [main, "feature/**"]
+    branches: [main]
 
 permissions:
   contents: read
@@ -12,6 +12,11 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      FASOTONTINE_TEST_DB_URL: jdbc:postgresql://localhost:5432/fasotontine_test
+      FASOTONTINE_TEST_DB_USER: fasotontine
+      FASOTONTINE_TEST_DB_PASSWORD: fasotontine
+      PGPASSWORD: fasotontine
     steps:
       - name: Récupérer le code
         uses: actions/checkout@v5
@@ -21,5 +26,102 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - name: Compiler et exécuter les vérifications
-        run: mvn --batch-mode --no-transfer-progress clean verify
+      - name: Démarrer PostgreSQL avec Docker Compose
+        run: docker compose up -d
+      - name: Attendre que PostgreSQL soit prêt
+        run: |
+          for i in $(seq 1 30); do
+            if docker compose exec -T base pg_isready -U fasotontine -d fasotontine; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs base
+          exit 1
+      - name: Créer la base dédiée aux tests d'intégration
+        run: docker compose exec -T base createdb -U fasotontine fasotontine_test
+      - name: Compiler et exécuter les vérifications via test.sh
+        run: ./test.sh
+      - name: Vérifier le démarrage sur un runner propre
+        run: |
+          export FASOTONTINE_DB_URL=jdbc:postgresql://localhost:5432/fasotontine
+          export FASOTONTINE_DB_USER=fasotontine
+          export FASOTONTINE_DB_PASSWORD=fasotontine
+          export PORT=7071
+          timeout 90s ./lancer.sh > /tmp/fasotontine-lancer.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 45); do
+            if curl --fail --silent http://localhost:7071/connexion >/dev/null; then
+              echo "Application démarrée et page de connexion accessible."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/fasotontine-lancer.log
+          exit 1
+      - name: Arrêter Docker Compose et supprimer les données de test
+        if: always()
+        run: docker compose down -v
+
+  windows:
+    if: github.event_name == 'pull_request'
+    runs-on: windows-latest
+    timeout-minutes: 35
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v5
+      - name: Installer Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Démarrer PostgreSQL préinstallé sur le runner Windows
+        shell: powershell
+        run: |
+          $service = Get-Service -Name 'postgresql-x64-17' -ErrorAction Stop
+          Set-Service -Name $service.Name -StartupType Manual
+          Start-Service -Name $service.Name
+          $env:PGPASSWORD = 'root'
+          $psql = "$env:ProgramFiles\PostgreSQL\17\bin\psql.exe"
+          if (-not (Test-Path $psql)) { throw "Client psql PostgreSQL 17 introuvable : $psql" }
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE ROLE fasotontine LOGIN PASSWORD 'fasotontine';"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine OWNER fasotontine;"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $psql -h localhost -U postgres -d postgres -v ON_ERROR_STOP=1 -c "CREATE DATABASE fasotontine_test OWNER fasotontine;"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Exécuter test.bat sur Windows
+        shell: powershell
+        env:
+          FASOTONTINE_TEST_DB_URL: jdbc:postgresql://localhost:5432/fasotontine_test
+          FASOTONTINE_TEST_DB_USER: fasotontine
+          FASOTONTINE_TEST_DB_PASSWORD: fasotontine
+        run: |
+          cmd /c test.bat
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Vérifier lancer.bat sur Windows
+        shell: powershell
+        env:
+          FASOTONTINE_DB_URL: jdbc:postgresql://localhost:5432/fasotontine
+          FASOTONTINE_DB_USER: fasotontine
+          FASOTONTINE_DB_PASSWORD: fasotontine
+          PORT: "7071"
+        run: |
+          $process = Start-Process -FilePath "cmd.exe" -ArgumentList "/c", "lancer.bat" -WorkingDirectory $PWD -PassThru -WindowStyle Hidden
+          $accessible = $false
+          try {
+            for ($i = 0; $i -lt 45; $i++) {
+              try {
+                $response = Invoke-WebRequest -Uri "http://localhost:7071/connexion" -UseBasicParsing -TimeoutSec 3
+                if ($response.StatusCode -eq 200) { $accessible = $true; break }
+              } catch {
+                Start-Sleep -Seconds 2
+              }
+            }
+            if (-not $accessible) { throw "La page de connexion n'est pas accessible après lancer.bat." }
+            Write-Host "Application démarrée et page de connexion accessible sur Windows."
+          } finally {
+            cmd /c "taskkill /T /F /PID $($process.Id)" | Out-Null
+          }
