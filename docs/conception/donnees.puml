@@ -1,0 +1,100 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam backgroundColor white
+left to right direction
+entity comptes {
+  * telephone <<PK>>
+  --
+  empreinte_pin
+  echecs
+  bloque_jusqua
+}
+entity tontines {
+  * id <<PK>>
+  --
+  nom
+  montant
+  periodicite
+  max_membres
+  date_debut
+}
+entity membres {
+  * id <<PK>>
+  --
+  tontine_id <<FK>>
+  nom
+  telephone
+  role
+  actif
+  canal
+  email
+  sexe
+}
+entity operations {
+  * id <<PK>>
+  --
+  tontine_id <<FK>>
+  membre_id <<FK>>
+  auteur_id <<FK>>
+  origine_id <<FK>>
+  periode
+  type
+  montant
+  date_operation
+  motif
+  reference
+}
+entity tours {
+  * tontine_id <<PK,FK>>
+  * periode <<PK>>
+  --
+  beneficiaire_id <<FK>>
+}
+entity messages {
+  * id <<PK>>
+  --
+  membre_id <<FK>>
+  cle
+  type
+  texte
+  statut
+  tentatives
+}
+entity traces_ordre {
+  * id <<PK>>
+  --
+  tontine_id <<FK>>
+  auteur_id <<FK>>
+  date_trace
+  description
+}
+entity recus {
+  * id <<PK>>
+  --
+  operation_id <<FK>>
+  membre_id <<FK>>
+  montant
+  code <<unique>>
+  jeton <<unique>>
+  date_emission
+}
+entity verifications_recus {
+  * id <<PK>>
+  --
+  acteur_id <<FK>>
+  recu_id <<FK>>
+  resultat
+  date_verification
+}
+comptes ||--o{ membres
+tontines ||--o{ membres
+tontines ||--o{ tours
+tontines ||--o{ traces_ordre
+membres ||--o{ operations
+membres ||--o{ messages
+operations ||--o| recus
+recus ||--o{ verifications_recus
+@enduml
