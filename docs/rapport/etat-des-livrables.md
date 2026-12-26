@@ -61,6 +61,19 @@ Il ne contient pas de dépôt, de documentation technique ou de compte rendu de 
 - classes et adaptateurs manquants, ainsi que les tests annoncés ;
 - preuve de compilation et de recette sur une machine propre.
 
-## 8. Conclusion de la revue
+
+## 9. Vérification de l'outil de flux après correction
+
+La mesure a été ajustée pour afficher « non calculable » au lieu d'une moyenne artificielle de 0,0 jour lorsqu'aucune carte ne possède les dates de début et de fin nécessaires.
+
+Une copie locale reproduisant la version de la branche a été compilée avec le JDK 21 et exercée avec des données de test temporaires :
+- une carte terminée sur six jours calendaires : lead time de 5 jours et cycle time de 3 jours ;
+- une carte sans date : délais annoncés comme non calculables et aucun diagramme produit ;
+- des dates en ordre chronologique incorrect : ligne rejetée avec un message d'erreur ;
+- avec une carte datée : génération du SVG vérifiée dans le répertoire temporaire.
+
+Ces données de test étaient artificielles et n'ont pas été ajoutées au CSV du projet. Elles vérifient le comportement du programme, pas les délais réels de l'équipe. La version cible du projet est Java 17 ; l'essai local a été fait avec Java 21.
+
+## 10. Conclusion de la revue
 
 Les documents de cadrage, de spécification, de conception et de suivi peuvent être publiés comme livrables documentaires. En revanche, le rapport global ne peut pas être qualifié de final ni l'application de fonctionnelle et testée tant que les absences relevées et les preuves manquantes ne sont pas résolues. La PR reste destinée à la revue finale de Yasser et n'est pas fusionnée.
