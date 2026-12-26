@@ -1,0 +1,79 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam backgroundColor white
+hide circle
+hide empty members
+class Tontine {
+  -id : long
+  -nom : String
+  -montant : long
+  -periodicite : Periodicite
+  -maxMembres : int
+  -dateDebut : LocalDate
+  +echeance(periode) : LocalDateTime
+  +limiteSansPenalite(periode) : LocalDateTime
+  +penalite() : long
+}
+class Membre {
+  -id : long
+  -nom : String
+  -telephone : String
+  -role : Role
+  -actif : boolean
+  -sexe : Sexe
+  -canal : String
+  -email : String
+  +desactive() : Membre
+  +masque() : Membre
+}
+class Compte {
+  -telephone : String
+  -empreintePin : String
+  -echecs : int
+  -bloqueJusqua : LocalDateTime
+}
+class Operation {
+  -id : long
+  -periode : int
+  -type : TypeOperation
+  -montant : long
+  -date : LocalDateTime
+  -motif : String
+  -reference : String
+}
+class Tour { -periode : int }
+class Message {
+  -cle : String
+  -type : TypeMessage
+  -texte : String
+  -statut : StatutMessage
+  -tentatives : int
+}
+class TraceOrdre {
+  -date : LocalDateTime
+  -description : String
+}
+class Recu {
+  -id : long
+  -nature : TypeOperation
+  -montant : long
+  -code : String
+  -jeton : String
+  -emission : LocalDateTime
+}
+enum Sexe { HOMME; FEMME }
+enum Role { PRESIDENTE; TRESORIER; MEMBRE }
+enum TypeOperation { COTISATION; PENALITE; REGLEMENT_PENALITE; VERSEMENT; CORRECTION }
+Tontine "1" *-- "1..*" Membre
+Tontine "1" *-- "0..*" Tour
+Tontine "1" *-- "0..*" TraceOrdre
+Compte "1" -- "0..*" Membre
+Membre "1" -- "0..*" Operation
+Membre "1" -- "0..*" Message
+Membre "1" -- "0..1" Tour
+Operation "0..1" -- "0..1" Operation : corrige
+Operation "1" -- "0..1" Recu
+@enduml
