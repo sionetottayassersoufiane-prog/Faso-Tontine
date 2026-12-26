@@ -132,7 +132,12 @@ public final class FluxKanban {
                 System.out.printf("%s | %s : %d j%n", titre, carte.nom(), jours);
             }
         }
-        double moyenne = durees.stream().mapToLong(Long::longValue).average().orElse(0);
+        if (durees.isEmpty()) {
+            System.out.printf("%s : non calculable (aucune carte avec une date de début et une date de fin).%n",
+                titre);
+            return;
+        }
+        double moyenne = durees.stream().mapToLong(Long::longValue).average().orElseThrow();
         System.out.printf(Locale.FRANCE, "%s moyen : %.1f j sur %d carte(s)%n",
             titre, moyenne, durees.size());
     }
