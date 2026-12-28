@@ -1,24 +1,22 @@
-@startuml
-skinparam dpi 150
-skinparam monochrome true
-skinparam shadowing false
-autonumber "0 :"
-actor "Président(e) ou trésorier(ère)" as T
-participant ":Adaptateur entrant" as A
-participant ":ServiceTours" as S
-participant ":DepotOperations" as D
-participant ":ServiceNotifications" as N
-T -> A : verser(période)
-A -> S : verser(tontine, auteur, période)
-S -> D : lire les opérations valides
-D --> S : opérations
-alt cotisation manquante ou cagnotte déjà versée
-  S --> A : règle refusée
-  A --> T : versement bloqué
-else toutes les cotisations sont réglées
-  S -> D : ajouter(VERSEMENT)
-  S -> N : annoncer le bénéficiaire
-  S --> A : versement
-  A --> T : cagnotte versée
+@startuml 4_sequence_versement
+!include st.iuml
+actor "Présidence / Trésorier" as T
+participant "PagesWeb" as W
+participant "ServiceTours" as S
+participant "DepotTours" as DT
+participant "DepotOperations" as DO
+participant "ServiceNotifications" as N
+T -> W : verser(période)
+W -> S : verser(tontine, acteur, période)
+S -> DT : bénéficiaire de la période
+S -> DO : opérations de la période
+alt sans bénéficiaire, déjà versée ou cotisation manquante
+ S --> W : RegleViolee
+ W --> T : versement bloqué
+else tous les membres actifs ont cotisé
+ S -> DO : ajouter VERSEMENT
+ S -> N : annoncer le bénéficiaire
+ S --> W : Operation
+ W --> T : versement confirmé
 end
 @enduml
