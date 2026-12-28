@@ -69,3 +69,6 @@ La période déclarée du projet est du 19 au 28 décembre 2026, avec une clôtu
 ## 8. État documentaire
 
 Cette note formalise le cadrage présent dans le dossier de répartition. La présence de cette note ne vaut ni validation de l'encadrant, ni preuve que toutes les fonctionnalités prévues sont déjà intégrées dans l'application. Voir [l'état des livrables](rapport/etat-des-livrables.md) pour la vérification du dépôt.
+
+
+**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
