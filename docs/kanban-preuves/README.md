@@ -33,3 +33,11 @@ Les mouvements de clôture du 28/12 résultent du rapprochement avec les preuves
 - [Vue reconstituée du tableau après correction](etat-28-12-echeances-corrigees.svg)
 
 Cette répartition est une correction de calendrier effectuée le 28 décembre, pas une preuve d'états Trello avant sa création le 25. Les captures et reconstitutions historiques originales, le CFD et les délais observés ne sont pas antidatés.
+
+## Vues détaillées du tableau après correction
+
+- [Partie gauche](etat-28-12-echeances-corrigees.svg)
+- [Partie droite](etat-28-12-echeances-corrigees-droite.svg)
+- [Suite de la colonne Terminé](etat-28-12-echeances-corrigees-fin.svg)
+
+Ces trois vues reconstituées à partir des 32 cartes présentent les échéances corrigées et les compteurs de commentaires et de checklists observés après correction. Elles reproduisent les principaux éléments graphiques de l'interface Trello sans constituer des captures d'écran natives. Les coches indiquent l'état déclaré des cartes, pas une validation indépendante. Les vues historiques précédentes ne sont pas modifiées rétrospectivement par ces compteurs.
