@@ -1,0 +1,24 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+autonumber "0 :"
+actor "Président(e) ou trésorier(ère)" as T
+participant ":Adaptateur entrant" as A
+participant ":ServiceTours" as S
+participant ":DepotOperations" as D
+participant ":ServiceNotifications" as N
+T -> A : verser(période)
+A -> S : verser(tontine, auteur, période)
+S -> D : lire les opérations valides
+D --> S : opérations
+alt cotisation manquante ou cagnotte déjà versée
+  S --> A : règle refusée
+  A --> T : versement bloqué
+else toutes les cotisations sont réglées
+  S -> D : ajouter(VERSEMENT)
+  S -> N : annoncer le bénéficiaire
+  S --> A : versement
+  A --> T : cagnotte versée
+end
+@enduml

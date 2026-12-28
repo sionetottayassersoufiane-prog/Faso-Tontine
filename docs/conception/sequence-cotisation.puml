@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+autonumber "0 :"
+actor "Trésorier(ère)" as T
+participant ":Adaptateur entrant" as A
+participant ":ServiceCotisations" as S
+participant ":DepotOperations" as D
+participant ":ServiceRecus" as V
+participant ":ServiceNotifications" as N
+T -> A : encaisser(membre, période, mode)
+A -> S : enregistrer(tontine, auteur, membre, période, mode, référence)
+S -> D : deLaTontine(tontine)
+D --> S : opérations
+alt déjà payé, période clôturée ou référence déjà prise
+  S --> A : règle refusée
+  A --> T : message d'erreur
+else saisie acceptée
+  S -> D : ajouter(COTISATION)
+  opt retard supérieur à 48 h
+    S -> D : ajouter(PENALITE)
+  end
+  S -> V : emettre(opération)
+  S -> N : ajouter confirmation
+  S --> A : opération
+  A --> T : cotisation enregistrée
+end
+@enduml

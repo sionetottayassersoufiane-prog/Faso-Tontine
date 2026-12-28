@@ -1,0 +1,53 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam backgroundColor white
+left to right direction
+actor "Membre" as M
+actor "Trésorier(ère)" as T
+actor "Président(e)" as P
+M <|-- T
+T <|-- P
+rectangle "FasoTontine — périmètre prévu" {
+  usecase "Consulter sa situation" as UC1
+  usecase "Payer sa cotisation\npar USSD simulé" as UC2
+  usecase "Choisir son canal" as UC3
+  usecase "Enregistrer une cotisation" as UC4
+  usecase "Verser la cagnotte" as UC5
+  usecase "Corriger une opération" as UC6
+  usecase "Gérer la tontine\net les membres" as UC7
+  usecase "Fixer l'ordre des tours" as UC8
+  usecase "Appliquer la pénalité" as UC9
+  usecase "S'authentifier" as AUTH
+  usecase "Notifier les membres" as UC10
+  usecase "Obtenir son reçu" as UC11
+  usecase "Vérifier un reçu" as UC12
+  usecase "Relancer les retardataires" as UC13
+}
+actor "Opérateur Mobile Money\n(simulé)" as O
+actor "Passerelle de messages\n(simulée)" as C
+M -- UC1
+M -- UC2
+M -- UC3
+T -- UC4
+T -- UC5
+T -- UC6
+P -- UC7
+P -- UC8
+M -- UC11
+P -- UC12
+T -- UC13
+UC2 -- O
+UC10 -- C
+UC1 ..> AUTH : <<include>>
+UC2 ..> AUTH : <<include>>
+UC4 ..> AUTH : <<include>>
+UC5 ..> AUTH : <<include>>
+UC9 .> UC4 : <<extend>>
+UC4 ..> UC10 : <<include>>
+UC5 ..> UC10 : <<include>>
+UC12 ..> AUTH : <<include>>
+UC13 ..> UC10 : <<include>>
+@enduml
