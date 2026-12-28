@@ -1,0 +1,27 @@
+# Suivi Kanban — Faso Tontine
+
+**Période de projet déclarée :** 19 au 28 décembre 2026. **Source :** [tableau Trello](https://trello.com/b/jbwMaKao/faso-tontine), 89 événements (32 créations et 57 déplacements), extrait au dernier mouvement du 28/12/2026 à 09:13:21 UTC.
+
+Les premières cartes ont été enregistrées le 25/12. Aucune observation Trello n’existe pour les 19–24. Les états du 26 et 27 sont inchangés d'après le journal. Les échéances sont révisées au 28/12 pour les 24 cartes initialement prévues après cette date ; les échéances antérieures sont conservées. Aucune date de réalisation n'a été antidatée.
+
+## État relevé le 28/12
+
+| À faire | Analyse | En cours | Revue | Test | Terminé |
+|---:|---:|---:|---:|---:|---:|
+| 6 | 6 | 2 | 2 | 4 | 12 |
+
+12/32 cartes dans Terminé (37,5 %), clôture technique fondée sur les livrables et les preuves GitHub. Les 32 cartes étaient déjà cochées comme complètes avant la révision ; ces coches déclaratives ne sont pas une validation indépendante. Les 20 autres cartes conservent une étape de contrôle. Les PR [2](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/2) et [3](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/3) sont fusionnées ; la [PR 4](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/4) reste en brouillon. [CI de main](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/51966697317) : réussite.
+
+## Délais mesurés
+
+- Lead time moyen : **70,08 heures (2,92 jours)**, 12 cartes, de la création Trello à la dernière entrée dans Terminé.
+- Cycle time strict (première entrée En cours → dernière entrée Terminé) : **non calculable**, aucune des 12 cartes terminées n'a de passage En cours enregistré.
+- Indicateur de remplacement : **62,36 heures (2,60 jours)**, 7 cartes ayant une première entrée En cours, Revue ou Test documentée. Il s'agit d'un délai écoulé, attente et réouvertures incluses, pas de temps de travail effectif. Ne pas présenter cette valeur comme un cycle time strict.
+
+Les mouvements de clôture du 28/12 résultent du rapprochement avec les preuves existantes et ne datent pas nécessairement la réalisation du travail. Le QR photographié sur téléphone, la validation de l'encadrant, les comparaisons intergroupes, la recette manuelle et la remise finale restent à justifier.
+
+## Fichiers
+
+- [Historique des événements](historique.csv), [cartes et délais](cartes.csv), [effectifs journaliers](effectifs.csv).
+- [Diagramme de flux cumulé](flux-cumule.svg).
+- Les cinq SVG `etat-*.svg` sont des reconstitutions d'états à des instants réellement journalisés. Il ne s'agit pas de captures d'écran de l'interface native ni de preuves de dates de travaux antérieures au 25 décembre.
