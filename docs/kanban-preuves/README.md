@@ -2,7 +2,7 @@
 
 **Période de projet déclarée :** 19 au 28 décembre 2026. **Source :** [tableau Trello](https://trello.com/b/jbwMaKao/faso-tontine), 89 événements (32 créations et 57 déplacements), extrait au dernier mouvement du 28/12/2026 à 09:13:21 UTC.
 
-Les premières cartes ont été enregistrées le 25/12. Aucune observation Trello n’existe pour les 19–24. Les états du 26 et 27 sont inchangés d'après le journal. Les échéances sont révisées au 28/12 pour les 24 cartes initialement prévues après cette date ; les échéances antérieures sont conservées. Aucune date de réalisation n'a été antidatée.
+Les premières cartes ont été enregistrées le 25/12. Aucune observation Trello n’existe pour les 19–24. Les états du 26 et 27 sont inchangés d'après le journal. Le 28/12, le calendrier a été corrigé pour couvrir les 10 jours du projet déclaré, du 19 au 28 décembre. Les 32 cartes ont une échéance révisée ; les dates réelles de création et de mouvement restent inchangées. Le CSV cartes.csv décrit l’ancien relevé historique, tandis que calendrier-19-28.csv contient les échéances révisées. Aucune date de réalisation n'a été antidatée.
 
 ## État relevé le 28/12
 
@@ -25,3 +25,11 @@ Les mouvements de clôture du 28/12 résultent du rapprochement avec les preuves
 - [Historique des événements](historique.csv), [cartes et délais](cartes.csv), [effectifs journaliers](effectifs.csv).
 - [Diagramme de flux cumulé](flux-cumule.svg).
 - Les cinq SVG `etat-*.svg` sont des reconstitutions d'états à des instants réellement journalisés. Il ne s'agit pas de captures d'écran de l'interface native ni de preuves de dates de travaux antérieures au 25 décembre.
+
+## Calendrier corrigé le 28 décembre
+
+- [Échéances révisées des 32 cartes](calendrier-19-28.csv)
+- [Vue du calendrier du 19 au 28 décembre](calendrier-19-28.svg)
+- [Vue reconstituée du tableau après correction](etat-28-12-echeances-corrigees.svg)
+
+Cette répartition est une correction de calendrier effectuée le 28 décembre, pas une preuve d'états Trello avant sa création le 25. Les captures et reconstitutions historiques originales, le CFD et les délais observés ne sont pas antidatés.
