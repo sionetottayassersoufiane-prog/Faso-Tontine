@@ -9,7 +9,7 @@
 - Les contributions applicatives et qualité des membres sont déjà présentes sur `main` ; aucun développement n'a été recommencé.
 - Les PR 1, 2, 3 et 5 sont fusionnées. La PR 4 est fermée sans fusion.
 - La PR 5 a été fusionnée dans le commit `b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d`, après réussite des jobs Linux et Windows du run [52292514946](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52292514946).
-- La CI du commit de référence actuel est réussie : [run 52386852908](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52386852908).
+- La CI du commit de référence contrôlé avant les mises à jour documentaires de clôture (`5d8f9d402b45dcc908a9cb6befd20c333e8d5f37`) est réussie : [run 52386852908](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52386852908). Les mises à jour documentaires ont ensuite été poussées sur `main` ; leur propre exécution CI est contrôlée séparément.
 - Le rapport qualité de Cédric documente 82 tests réussis, 0 ignoré, 0 échec et 0 erreur.
 - L'autorisation de Java est confirmée par le chef de projet. La preuve écrite de l'enseignant n'est pas jointe.
 - Les comparaisons G4/G5 sont mises de côté par décision du groupe ; elles ne sont pas déclarées réalisées.
