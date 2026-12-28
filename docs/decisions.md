@@ -2,7 +2,7 @@
 
 ## ADR-001 : Java au lieu de Python, Flask et SQLAlchemy
 
-Statut : **à faire valider par l'encadrant**
+Statut : **accord de l'enseignant confirmé par le chef de projet le 28 décembre 2026**. La pièce justificative écrite n'a pas été fournie au dépôt.
 
 ### Contexte
 La fiche G3 impose Python 3, Flask, SQLAlchemy, PostgreSQL, pytest et import-linter. Le groupe a choisi de travailler en Java.
