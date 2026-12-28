@@ -55,7 +55,7 @@ Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md` sur `main
 
 ## 6. Comparaison avec les groupes 4 et 5
 
-Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les conclusions comparatives restent à compléter à partir de sources confirmées par les groupes concernés.
+Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté sur décision du groupe ; aucune dispense de l'encadrant n'est attestée.
 
 ## 7. Validation de l'architecture et remise
 
@@ -67,4 +67,4 @@ La remise officielle au professeur et la recette manuelle finale ne sont pas ré
 
 Le dépôt `main` contient le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. Le rapport qualité documente 82 tests réussis et la CI du commit de référence est réussie. La vérification automatisée de la PR #5 est également terminée avec succès.
 
-La PR #5 contient les livrables documentaires de cette contribution et reste ouverte en brouillon pour revue. Les points qui dépendent encore d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+La PR #5 a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après une CI réussie sur Linux et Windows (run 52292514946). Les points qui dépendent encore d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
