@@ -1,73 +1,50 @@
 # État des livrables — FasoTontine, groupe 3
 
-**Revue documentaire : 28/12/2026**  
-**Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine  
-**PR de documentation :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/5
+**Actualisé : 28/12/2026**  
+**Branche :** `main`  
+**Commit contrôlé :** [3eca9f27bc6895991ec4588d2222fdb5b0a337aa](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/commit/3eca9f27bc6895991ec4588d2222fdb5b0a337aa)  
+**CI de ce commit :** [run 52397504086 — succès](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52397504086)
 
-## 1. État du code et intégration des membres
+## 1. Code et contributions
 
-La branche `main` examinée lors de cette revue contient désormais :
-- le point d'entrée `src/demarrage/Main.java` et l'assemblage `Composition.java` / `Services.java` ;
-- les adaptateurs entrants sous `src/entree` (pages web, API REST, menu USSD) ;
-- les services métier, d'authentification, de cotisations, de notifications, de reçus, de tontines et de tours ;
-- les adaptateurs de sortie JDBC et techniques sous `src/sortie` ;
-- le schéma PostgreSQL et les ressources ;
-- les tests unitaires et d'intégration sous `tests/` ;
-- les scripts de lancement et de tests pour Windows et Linux.
+La branche `main` conserve les contributions applicatives et qualité des quatre membres. Les PR 1, 2, 3 et 5 sont fusionnées ; la PR 4 est fermée sans fusion. Aucun développement applicatif n'a été recommencé dans cette opération de clôture.
 
-Les contributions applicatives déjà intégrées sur `main` sont conservées. La PR #5 porte uniquement les livrables documentaires listés dans sa description ; elle ne remplace pas le travail applicatif des autres membres.
+Le dépôt contient le point d'entrée, les adaptateurs web/API/USSD, les services métier, les adaptateurs JDBC, le schéma PostgreSQL, les tests et les scripts de lancement.
 
-## 2. Construction et tests automatisés
+## 2. Tests et intégration continue
 
-Le rapport qualité de Cédric, publié dans `docs/qualite/rapport-cedric.md`, documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Il détaille les suites métier, notifications, USSD, reçus/QR, architecture, scénario PostgreSQL et pages web. Les contrôles PDF/QR auparavant ignorés ont été réactivés et passent sur Linux et Windows selon ce rapport.
+Le rapport qualité de Cédric (`docs/qualite/rapport-cedric.md`) documente 82 tests réussis, 0 ignoré, 0 échec et 0 erreur. Il s'agit du bilan communiqué par le responsable qualité, distinct de la CI.
 
-Le commit de `main` examiné lors de la mise à jour (`5d8f9d402b45dcc908a9cb6befd20c333e8d5f37`) dispose d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52386852908).
+Le commit actuel contrôlé de `main` est `3eca9f27bc6895991ec4588d2222fdb5b0a337aa`. Son workflow GitHub Actions a terminé avec la conclusion `success` (run 52397504086). Cette réussite ne prouve pas les essais physiques.
 
-La PR documentaire #5 a été fusionnée après réussite des jobs Linux et Windows du run **52292514946**. Cette vérification confirme la réussite du workflow associé à la PR ; elle ne constitue pas une nouvelle exécution indépendante des 82 tests applicatifs.
+## 3. Livrables présents sur GitHub
 
-## 3. Documentation de cadrage et de conception
+Les sources documentaires Markdown, les sources PlantUML des diagrammes et les éléments de suivi Kanban sont présents sous `docs/`. Les fichiers PDF, le PowerPoint et les images de rendu contenus dans le paquet de clôture ne sont pas tous publiés comme fichiers binaires dans le dépôt à la date de cette revue. Le paquet de transmission local permet de les conserver, mais ne remplace pas leur publication GitHub.
 
-Les livrables documentaires de cette contribution sont présents dans `docs/` :
-- note de cadrage et cahier des charges ;
-- diagrammes de cas d'utilisation, classes, données, architecture hexagonale et séquences ;
-- description des maquettes fonctionnelles ;
-- suivi Kanban, fiches de comparaison et rapport de synthèse.
+## 4. Indicateurs Kanban historiques
 
-Les diagrammes expriment le modèle fonctionnel et technique du projet et doivent être relus avec le code. Les vues du tableau Kanban sont identifiées comme des reconstitutions à partir du journal, et non comme des captures natives de Trello.
+Le journal historique daté du 28/12/2026 à 09:13:21 UTC indique 89 événements et 12 cartes terminées :
+- lead time moyen : 70,08 h (2,92 jours) sur 12 cartes ;
+- cycle time strict : non calculable, faute de passage « En cours » enregistré pour les cartes terminées ;
+- délai entre première phase active observée et « Terminé » : 62,36 h (2,60 jours) sur 7 cartes, indicateur de remplacement et non temps de travail effectif.
 
-## 4. Indicateurs Kanban
+Ces chiffres décrivent cet instantané historique et ne doivent pas être présentés comme l'état actuel du tableau. Les vues reconstituées ne sont pas des captures natives de Trello.
 
-Les événements Trello publiés dans `docs/kanban-preuves/` permettent de rapporter :
-- lead time moyen : **70,08 heures (2,92 jours) sur 12 cartes terminées** ;
-- cycle time strict : **non calculable**, faute de passage « En cours » enregistré pour les cartes terminées ;
-- délai entre première phase active observée et « Terminé » : **62,36 heures (2,60 jours) sur 7 cartes**, indicateur de remplacement incluant attente et réouvertures.
+## 5. Décisions et comparaisons
 
-Le journal commence le 25 décembre et les 12 clôtures ont été enregistrées dans une seule mise à jour le 28 décembre. Ces indicateurs décrivent l'historique disponible du tableau ; ils ne mesurent pas le temps de travail effectif. Les vues sont des reconstitutions, pas des captures natives.
+L'autorisation d'utiliser Java est confirmée par le chef de projet comme accord donné par l'enseignant. Aucune pièce écrite de l'enseignant n'est jointe ; le dépôt ne prétend pas en fournir une.
 
-## 5. Tests et limites restantes
+Les cartes C21 et C23 relatives aux comparaisons avec les groupes 4 et 5 sont mises de côté par décision du groupe. Elles ne sont pas déclarées réalisées et aucune dispense de l'enseignant n'est affirmée.
 
-La réussite des tests automatisés et de la CI ne clôt pas les essais manuels suivants :
-- lecture d'un QR code photographié avec un vrai téléphone ;
-- recette utilisateur complète sur une machine physique neuve ;
-- essais macOS et montée en charge.
+## 6. Réserves restantes
 
-Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md` sur `main`. Les limites techniques signalées incluent les notifications simulées, l'absence de HTTPS intégré, les sessions conservées en mémoire et l'absence de vérification du numéro par SMS. Le projet reste un prototype pédagogique et ne doit pas être présenté comme un service financier prêt pour la production.
+- Les 32 cartes Trello doivent être contrôlées dans le tableau en direct, critère par critère. Le journal exporté fournit un instantané historique, pas l'état actuel. Aucune clôture supplémentaire n'est revendiquée ici.
+- Essai du QR photographié avec un téléphone réel : non attesté.
+- Recette complète sur un poste physique neuf : non attestée.
+- Essais macOS et montée en charge : non attestés.
+- Remise officielle au professeur et preuve de dépôt : non fournies.
+- Le nom de l'encadrant n'est pas renseigné dans les sources disponibles.
 
-## 6. Comparaison avec les groupes 4 et 5
+## Conclusion
 
-Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté par décision du groupe ; elles ne sont pas considérées comme réalisées.
-
-## 7. Validation de l'architecture et remise
-
-L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») est confirmée par le chef de projet : l'enseignant a autorisé Java. La pièce écrite n'est pas jointe au dépôt. Le nom de l'encadrant n'est pas renseigné dans les éléments consultés.
-
-La remise officielle au professeur et la recette manuelle finale ne sont pas réalisées par cette PR. Elles doivent être effectuées par l'équipe selon le processus pédagogique.
-
-## 8. Conclusion
-
-Le dépôt `main` contient le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. Le rapport qualité documente 82 tests réussis et la CI du commit de référence est réussie. La vérification automatisée de la PR #5 est également terminée avec succès.
-
-La PR #5 a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après une CI réussie sur Linux et Windows (run 52292514946). Les points qui dépendent encore d'informations ou d'actions externes sont : les essais physiques et la remise officielle. Les comparaisons G4/G5 sont mises de côté par décision du groupe ; l'accord Java est confirmé par le chef de projet.
-
-
-**Actualisation du 28 décembre 2026 :** l'autorisation de Java est confirmée par le chef de projet. La pièce écrite n'a pas été fournie au dépôt.
+Le code des quatre membres est conservé sur `main`, la documentation textuelle et les sources UML sont disponibles, et la CI du commit actuel est réussie. La publication des fichiers binaires (PDF, PPTX et images), le contrôle en direct des cartes Trello, les essais physiques et la remise officielle restent à établir séparément.
