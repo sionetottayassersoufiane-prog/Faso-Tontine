@@ -1,74 +1,80 @@
 # Rapport de synthèse — FasoTontine, groupe 3
 
-**État documentaire au 26 décembre 2026**  
-**Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine
+**Version documentaire : 28 décembre 2026**  
+**Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine  
+**Tableau de suivi :** https://trello.com/b/jbwMaKao/faso-tontine
 
-## 1. Présentation du projet
+## 1. Contexte et objectif
 
-FasoTontine vise à assister la gestion d'une tontine rotative. Le scénario de référence décrit Song-Taaba : 12 membres, une cotisation hebdomadaire de 5 000 FCFA et une cagnotte de 60 000 FCFA attribuée à tour de rôle. Le projet cherche à améliorer la traçabilité des cotisations, des retards, des bénéficiaires et des corrections.
+FasoTontine est un projet pédagogique de gestion d'une tontine rotative, illustré par le scénario Song-Taaba : 12 membres, une cotisation hebdomadaire de 5 000 FCFA et une cagnotte de 60 000 FCFA versée à tour de rôle. Le projet vise à rendre les cotisations, retards, bénéficiaires, versements et corrections plus traçables.
 
-Le périmètre annoncé au groupe 3 comprend F1 (tontines et membres), F2 (cotisations et pénalités), F3 (tours et versements), F4 (authentification et rôles), F6 (notifications) et F10 (USSD simulé).
+## 2. Périmètre fonctionnel
 
-## 2. Organisation de l'équipe
+Le groupe 3 prend en charge :
+- F1 : tontines, membres et rôles ;
+- F2 : cotisations, pénalités et corrections ;
+- F3 : calendrier des tours et versements ;
+- F4 : authentification et contrôle des autorisations ;
+- F6 : notifications multicanal simulées ;
+- F10 : accès USSD simulé ;
+- bonus : reçus PDF et QR vérifiables (FasoVerify).
 
-Le dossier de répartition présente les responsabilités suivantes :
+Les paiements Mobile Money et les notifications externes restent simulés. Le dépôt ne doit pas être présenté comme une plateforme financière en production.
 
-- SIONE Totta Yasser Soufiane : architecture et développement ;
-- AKPO Okaté Nandja : développement ;
-- KOARA Doriane : coordination Kanban, rédaction et secrétariat ;
-- KABORE Kiswendsida Cédric : qualité et tests.
+## 3. Organisation de l'équipe
 
-Les contributions techniques doivent être rapprochées des commits et des revues GitHub avant d'attribuer individuellement un fichier ou une fonctionnalité.
+Le dossier de répartition attribue les responsabilités suivantes :
+- SIONE Totta Yasser Soufiane : architecture, domaine et persistance ;
+- AKPO Okaté Nandja : adaptateurs applicatifs, accès et notifications ;
+- KOARA Dorianne : coordination Kanban, cadrage, documentation et secrétariat ;
+- KABORE Kiswendsida Cédric : qualité, tests et recette.
 
-## 3. Conception retenue
+Les fichiers applicatifs et les tests correspondants sont intégrés dans le dépôt. Les PR #2 et #3 sont fusionnées selon le suivi documentaire du projet. La PR #4 porte les livrables documentaires de cette contribution et reste ouverte pour la revue de Yasser.
 
-Le dossier décrit une architecture hexagonale en Java 17 avec PostgreSQL. Le domaine est organisé autour des tontines, membres, opérations, tours, messages et reçus. Les adaptateurs de sortie assurent la persistance JDBC et les services techniques. Les paiements mobiles et les canaux de notification sont prévus comme simulations.
+## 4. Architecture et réalisation
 
-Les documents UML publiés dans `docs/conception/` représentent cette conception cible. Ils ne doivent pas être interprétés comme la preuve que tous les adaptateurs sont déjà présents dans le code.
+Le projet est structuré en Java 17 avec Maven et PostgreSQL. Le cœur métier est séparé des adaptateurs entrants (pages web, API REST, USSD) et sortants (JDBC, paiement simulé, notifications, PDF et QR).
 
-## 4. Éléments effectivement repérés dans le dépôt
+Les services présents dans le dépôt couvrent la gestion des tontines, cotisations, tours, notifications et reçus. Le schéma PostgreSQL conserve les opérations, messages, tours et vérifications. Les décisions d'architecture sont consignées dans `docs/decisions.md`.
 
-La revue du code retrouve notamment :
+L'ADR-001 documente l'écart au cadre initial Python/Flask/SQLAlchemy au profit de Java 17, du serveur HTTP du JDK et de JDBC. Son statut reste « à faire valider par l'encadrant » : aucune approbation n'est supposée.
 
-- `ServiceTontines` : création, inscription, modification et désactivation des membres, contrôle des rôles et des règles d'inscription ;
-- `ServiceCotisations` : enregistrement et correction des opérations, état des périodes et calculs liés aux pénalités ;
-- `ServiceTours` : tirage ou fixation de l'ordre, calendrier et contrôle des versements ;
-- `ServiceRecus` : émission, consultation et vérification des reçus ;
-- des interfaces de dépôt et adaptateurs JDBC ;
-- `src/ressources/schema.sql` : tables des tontines, membres, comptes, opérations, tours, messages, reçus et vérifications.
+## 5. Tests et qualité
 
-Ces constats sont des observations de fichiers et de méthodes. Ils ne remplacent pas une compilation ou une recette fonctionnelle.
+Le rapport de Cédric documente le comptage des suites et le résultat final : **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Les tests couvrent les règles RG01 à RG11, les notifications F6, le menu USSD F10, les reçus et QR FasoVerify, l'architecture, le scénario Song-Taaba avec PostgreSQL et les pages web.
 
-## 5. Écarts bloquants constatés
+Le commit de `main` examiné pour cette mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose d'une exécution GitHub Actions terminée avec succès (run 52273074286). Le rapport qualité décrit également les exécutions Linux et Windows et les contrôles PDF/QR réactivés.
 
-L'arborescence examinée ne contient pas `src/entree`, `src/demarrage/Main.java` ni `tests/`. Le manifeste Maven désigne pourtant `demarrage.Main` comme point d'entrée. `Composition.java` référence également des classes non retrouvées dans le dépôt examiné, notamment `CanalSimule`, `ServiceAuthentification` et `ServiceNotifications`.
+Ces résultats automatisés ne remplacent pas les essais physiques encore listés dans le registre qualité : QR photographié avec un téléphone, recette complète sur poste utilisateur, macOS et montée en charge.
 
-En l'état, le démarrage complet, l'interface web, le parcours USSD et la suite de tests ne peuvent pas être reproduits à partir des fichiers publiés. Le poste de revue ne disposait pas de Maven ; aucune réussite de construction Maven n'est donc déclarée.
+## 6. Suivi Kanban
 
-## 6. Gestion Kanban
+Le journal Trello disponible contient 89 événements (32 créations et 57 déplacements) à la date du 28 décembre 2026 à 09:13:21 UTC.
 
-Le tableau est prévu avec six colonnes et deux limites WIP : deux cartes maximum en cours et deux en revue. Une revue de flux de 15 minutes est prévue à chaque séance.
+- Lead time moyen : **70,08 h (2,92 jours) sur 12 cartes terminées**.
+- Cycle time strict : **non calculable**, aucun passage « En cours » enregistré pour les cartes terminées.
+- Délai de première phase active observée à « Terminé » : **62,36 h (2,60 jours) sur 7 cartes**, indicateur de remplacement et non temps de travail effectif.
 
-Le fichier `docs/cartes.csv` contient les cartes et leurs responsables, mais les colonnes de dates sont vides. Le programme `docs/FluxKanban.java` ne peut donc pas calculer de lead time ou de cycle time réels ni produire un diagramme de flux cumulé fondé sur l'historique de l'équipe.
+Le journal ne commence que le 25 décembre. Les 12 clôtures sont intervenues dans une seule mise à jour le 28 décembre. Les vues historiques sont des reconstitutions à partir du journal, pas des captures natives de Trello. Les fichiers sources et les limites sont détaillés dans `docs/kanban-preuves/`.
 
-Aucun indicateur chiffré n'est publié dans ce rapport tant que les dates réelles ne sont pas disponibles.
+## 7. Comparaison avec les groupes 4 et 5
 
-## 7. Tests et recette
+Le dossier de cadrage décrit le thème F6 du groupe 4 comme un service de notification séparé consommant une file, et le thème F10 du groupe 5 comme un point d'entrée sur une API existante. Le groupe 3 a retenu un port de notification et un adaptateur USSD appelant le même cœur métier.
 
-Le rapport de travail fourni dans le dossier personnel mentionne 53 tests réussis sur 53 lors d'un relevé du 24 décembre 2026. Toutefois, les fichiers de tests et journaux correspondants ne sont pas présents dans l'arborescence du dépôt examinée. Ce résultat est donc rapporté comme une mention du dossier, et non comme une preuve reproduite depuis GitHub.
+Aucun rapport technique, dépôt ou compte rendu d'échange des groupes 4 et 5 n'a été fourni. Les avantages, difficultés et résultats comparés ne peuvent donc pas être affirmés. Les fiches préparatoires restent explicitement ouvertes dans `docs/comparaison-groupes.md`.
 
-La recette doit être relancée lorsque les classes manquantes, le point d'entrée et les tests seront publiés.
+## 8. Limites connues
 
-## 8. Comparaison avec les groupes 4 et 5
+Le registre qualité signale notamment :
+- canaux de notification simulés et absence de vérification du numéro par SMS ;
+- sessions conservées en mémoire ;
+- absence de HTTPS intégré et de pool de connexions ;
+- QR physique, macOS, charge et recette utilisateur complète non testés.
 
-Le dossier propose de comparer F6 avec le groupe 4 (microservices) et F10 avec le groupe 5 (client-serveur mobile). Aucun dépôt ou compte rendu technique vérifiable de ces deux groupes n'a été fourni dans les sources examinées. Les différences, avantages et difficultés observés restent donc à documenter à partir de sources réelles. Voir [les fiches de comparaison](../comparaison-groupes.md).
+Ces limites doivent être prises en compte avant tout déploiement réel.
 
-## 9. Décisions et validations
+## 9. Conclusion
 
-L'ADR-001 documente le choix de Java à la place de Python/Flask/SQLAlchemy. Son statut dans `docs/decisions.md` reste « à faire valider par l'encadrant ». Le nom de l'encadrant et celui de l'établissement ne sont pas renseignés dans le fichier `equipe.tex` du dossier personnel. Aucune approbation n'est présumée.
+Le dépôt contient l'application, les tests automatisés, le guide d'installation, le rapport qualité, les décisions d'architecture et les livrables documentaires de cadrage et de conception. La CI du commit de référence est réussie et les 82 tests rapportés par le responsable qualité sont passés.
 
-## 10. Conclusion
-
-Les documents de cadrage, de spécification, de conception et de suivi sont maintenant structurés dans le dépôt. Le rapport décrit les parties de code observées et distingue explicitement les éléments encore non vérifiables.
-
-La finalisation complète du rapport et la déclaration d'une application fonctionnelle nécessitent encore la publication du point d'entrée, des adaptateurs manquants et des tests, la production des preuves Kanban réelles, la validation de l'ADR-001 et les informations vérifiées des groupes 4 et 5.
+La documentation est consolidée pour revue. Les seules conclusions que le groupe ne peut pas produire de manière autonome sans preuve supplémentaire concernent l'échange et la comparaison factuelle avec G4/G5, la validation de l'ADR-001 par l'encadrant et les essais physiques non réalisés.
