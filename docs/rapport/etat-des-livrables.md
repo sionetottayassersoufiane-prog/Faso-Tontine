@@ -34,7 +34,7 @@ Ces chiffres décrivent cet instantané historique et ne doivent pas être prés
 
 L'autorisation d'utiliser Java est confirmée par le chef de projet comme accord donné par l'enseignant. Aucune pièce écrite de l'enseignant n'est jointe ; le dépôt ne prétend pas en fournir une.
 
-Les cartes C21 et C23 relatives aux comparaisons avec les groupes 4 et 5 sont mises de côté par décision du groupe. Elles ne sont pas déclarées réalisées et aucune dispense de l'enseignant n'est affirmée.
+La fiche de comparaison et la coévaluation sont laissées de côté conformément à la consigne du professeur. Elles ne sont pas déclarées réalisées et ne sont pas à produire pour cette clôture.
 
 ## 6. Réserves restantes
 
