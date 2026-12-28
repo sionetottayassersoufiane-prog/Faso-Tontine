@@ -23,7 +23,7 @@ Le rapport qualité de Cédric, publié dans `docs/qualite/rapport-cedric.md`, d
 
 Le commit de `main` examiné lors de la mise à jour (`5d8f9d402b45dcc908a9cb6befd20c333e8d5f37`) dispose d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52386852908).
 
-La PR documentaire #5 a également sa propre vérification GitHub Actions terminée avec succès : run **52291547863**. Cette vérification confirme la réussite du workflow associé à la PR ; elle ne constitue pas une nouvelle exécution indépendante des 82 tests applicatifs.
+La PR documentaire #5 a été fusionnée après réussite des jobs Linux et Windows du run **52292514946**. Cette vérification confirme la réussite du workflow associé à la PR ; elle ne constitue pas une nouvelle exécution indépendante des 82 tests applicatifs.
 
 ## 3. Documentation de cadrage et de conception
 
