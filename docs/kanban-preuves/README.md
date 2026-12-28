@@ -10,7 +10,7 @@ Les premières cartes ont été enregistrées le 25/12. Aucune observation Trell
 |---:|---:|---:|---:|---:|---:|
 | 6 | 6 | 2 | 2 | 4 | 12 |
 
-12/32 cartes dans Terminé (37,5 %), clôture technique fondée sur les livrables et les preuves GitHub. Les 32 cartes étaient déjà cochées comme complètes avant la révision ; ces coches déclaratives ne sont pas une validation indépendante. Les 20 autres cartes conservent une étape de contrôle. Les PR [2](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/2) et [3](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/3) sont fusionnées ; la [PR 4](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/4) reste en brouillon. [CI de main](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/51966697317) : réussite.
+12/32 cartes dans Terminé (37,5 %), clôture technique fondée sur les livrables et les preuves GitHub. Les 32 cartes étaient déjà cochées comme complètes avant la révision ; ces coches déclaratives ne sont pas une validation indépendante. Les 20 autres cartes conservent une étape de contrôle. Les PR [1](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/1), [2](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/2), [3](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/3) et [5](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/5) sont fusionnées. La PR 4 a été fermée sans fusion. La PR 5 a été fusionnée après réussite des jobs Linux et Windows (run 52292514946). Le commit actuel de main `5d8f9d402b45dcc908a9cb6befd20c333e8d5f37` a une CI réussie (run 52386852908).
 
 ## Délais mesurés
 
@@ -18,7 +18,7 @@ Les premières cartes ont été enregistrées le 25/12. Aucune observation Trell
 - Cycle time strict (première entrée En cours → dernière entrée Terminé) : **non calculable**, aucune des 12 cartes terminées n'a de passage En cours enregistré.
 - Indicateur de remplacement : **62,36 heures (2,60 jours)**, 7 cartes ayant une première entrée En cours, Revue ou Test documentée. Il s'agit d'un délai écoulé, attente et réouvertures incluses, pas de temps de travail effectif. Ne pas présenter cette valeur comme un cycle time strict.
 
-Les mouvements de clôture du 28/12 résultent du rapprochement avec les preuves existantes et ne datent pas nécessairement la réalisation du travail. Le QR photographié sur téléphone, la validation de l'encadrant, les comparaisons intergroupes, la recette manuelle et la remise finale restent à justifier.
+Les mouvements de clôture du 28/12 résultent du rapprochement avec les preuves existantes et ne datent pas nécessairement la réalisation du travail. Le QR photographié avec un téléphone, la recette manuelle sur poste neuf, les essais macOS/charge (si exigés) et la remise finale restent à justifier. L'autorisation Java est confirmée par le chef de projet ; la pièce écrite n'est pas jointe. Les comparaisons intergroupes sont mises de côté par décision du groupe.
 
 ## Fichiers
 
