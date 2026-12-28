@@ -41,7 +41,7 @@ Cet instantané n'est pas une lecture actuelle des 32 cartes Trello. Les vues hi
 
 ## 7. Comparaisons
 
-Les comparaisons avec les groupes 4 et 5 sont mises de côté par décision du groupe. Les cartes C21 et C23 ne sont pas déclarées réalisées. Aucune dispense de l'enseignant n'est affirmée.
+La fiche de comparaison et la coévaluation sont laissées de côté conformément à la consigne du professeur. Elles ne sont pas déclarées réalisées et ne sont pas à produire pour cette clôture.
 
 ## 8. État de publication
 
