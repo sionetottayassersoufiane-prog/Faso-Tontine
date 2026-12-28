@@ -1,0 +1,30 @@
+@startuml 5_composants_hexagonale
+!include st.iuml
+package "Adaptateurs entrants" {
+[Pages web]
+[API REST]
+[Menu USSD]
+}
+package "Cœur (Java pur)" {
+[Services du domaine] as S
+[Modèle] as M
+interface "Ports" as P
+}
+package "Adaptateurs sortants" {
+[Dépôts JDBC]
+[Canaux simulés\nSMS, WhatsApp, e-mail]
+[Paiement simulé]
+[PDF et QR code]
+}
+database PostgreSQL
+[Pages web] --> S
+[API REST] --> S
+[Menu USSD] --> S
+S --> M
+S --> P
+[Dépôts JDBC] ..|> P
+[Canaux simulés\nSMS, WhatsApp, e-mail] ..|> P
+[Paiement simulé] ..|> P
+[PDF et QR code] ..|> P
+[Dépôts JDBC] --> PostgreSQL
+@enduml
