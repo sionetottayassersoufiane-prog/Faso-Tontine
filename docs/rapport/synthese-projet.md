@@ -38,15 +38,15 @@ Le projet est structuré en Java 17 avec Maven et PostgreSQL. Le cœur métier e
 
 Les services présents dans le dépôt couvrent la gestion des tontines, cotisations, tours, notifications et reçus. Le schéma PostgreSQL conserve les opérations, messages, tours et vérifications. Les décisions d'architecture sont consignées dans `docs/decisions.md`.
 
-L'ADR-001 documente l'écart au cadre initial Python/Flask/SQLAlchemy au profit de Java 17, du serveur HTTP du JDK et de JDBC. Son statut reste « à faire valider par l'encadrant » : aucune approbation n'est supposée.
+L'ADR-001 documente l'écart au cadre initial Python/Flask/SQLAlchemy au profit de Java 17, du serveur HTTP du JDK et de JDBC. Le chef de projet confirme le 28/12/2026 que l'enseignant a autorisé Java. La pièce justificative écrite n'est pas jointe au dépôt ; le statut est donc confirmé sur déclaration du chef de projet.
 
 ## 5. Tests et qualité
 
 Le rapport de Cédric publié sur `main` documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Les tests couvrent les règles métier, notifications F6, menu USSD F10, reçus et QR FasoVerify, architecture, scénario Song-Taaba avec PostgreSQL et pages web.
 
-Le commit de `main` examiné pour cette mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose d'une exécution GitHub Actions terminée avec succès (run 52273074286). Le rapport qualité décrit également les exécutions Linux et Windows et les contrôles PDF/QR réactivés.
+Le commit de référence actuel de `main` (`5d8f9d402b45dcc908a9cb6befd20c333e8d5f37`) dispose d'une exécution GitHub Actions terminée avec succès (run 52386852908). Le rapport qualité décrit également les exécutions Linux et Windows et les contrôles PDF/QR réactivés.
 
-La vérification GitHub Actions de la PR documentaire #5 (run 52291547863) est elle aussi terminée avec succès. Elle valide le workflow associé à la PR, mais ne doit pas être confondue avec une nouvelle exécution des 82 tests applicatifs.
+La PR documentaire #5 a été fusionnée le 28/12/2026 (commit de fusion `b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d`), après réussite des jobs Linux et Windows (run 52292514946). Elle valide le workflow associé à la PR, mais ne doit pas être confondue avec une nouvelle exécution des 82 tests applicatifs.
 
 Ces résultats automatisés ne remplacent pas les essais physiques encore listés dans le registre qualité : QR photographié avec un téléphone, recette complète sur poste utilisateur, macOS et montée en charge.
 
@@ -64,7 +64,7 @@ Le journal ne commence que le 25 décembre. Les 12 clôtures sont intervenues da
 
 Le dossier de cadrage décrit le thème F6 du groupe 4 comme un service de notification séparé consommant une file, et le thème F10 du groupe 5 comme un point d'entrée sur une API existante. Le groupe 3 a retenu un port de notification et un adaptateur USSD appelant le même cœur métier.
 
-Aucun rapport technique, dépôt ou compte rendu d'échange des groupes 4 et 5 n'a été fourni. Les avantages, difficultés et résultats comparés ne peuvent donc pas être affirmés. Les fiches préparatoires restent disponibles dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté sur décision du groupe, sans dispense attestée.
+Aucun rapport technique, dépôt ou compte rendu d'échange des groupes 4 et 5 n'a été fourni. Les avantages, difficultés et résultats comparés ne peuvent donc pas être affirmés. Les fiches préparatoires restent disponibles dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté par décision du groupe ; elles ne sont pas réalisées et ne sont pas présentées comme une analyse achevée.
 
 ## 8. Limites connues
 
@@ -80,7 +80,7 @@ Ces limites doivent être prises en compte avant tout déploiement réel.
 
 Le dépôt contient l'application, les tests automatisés, le guide d'installation, le rapport qualité, les décisions d'architecture et les livrables documentaires de cadrage et de conception. La CI du commit de référence est réussie et les 82 tests rapportés par le responsable qualité sont passés. La vérification automatique de la PR #5 est également réussie.
 
-La documentation est consolidée pour revue. Les points qui nécessitent encore des preuves ou actions externes concernent l'échange et la comparaison factuelle avec G4/G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+La documentation est consolidée et la PR #5 est fusionnée. Les actions externes restantes sont les essais physiques (QR avec un téléphone, recette sur poste neuf, macOS et charge si exigés) et la remise officielle avec conservation de la preuve. La comparaison G4/G5 est mise de côté par décision du groupe.
 
 
-**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
+**Actualisation du 28 décembre 2026 :** l'autorisation de Java est confirmée par le chef de projet. La pièce écrite n'a pas été fournie ; aucune preuve documentaire de cet accord n'est ajoutée.
