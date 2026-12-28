@@ -101,3 +101,6 @@ Transactions Mobile Money réelles, envoi réel de SMS, application mobile nativ
 ## 8. Réserve de validation
 
 L'ADR-001 indique que le choix de Java à la place de Python reste à faire valider par l'encadrant. Aucune validation ne doit être considérée comme acquise tant qu'une trace vérifiable n'est pas ajoutée. L'état réel de l'implémentation et les limites constatées sont consignés dans [l'état des livrables](rapport/etat-des-livrables.md).
+
+
+**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
