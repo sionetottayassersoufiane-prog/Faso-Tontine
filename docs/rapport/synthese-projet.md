@@ -30,7 +30,7 @@ Le dossier de répartition attribue les responsabilités suivantes :
 - KOARA Dorianne : coordination Kanban, cadrage, documentation et secrétariat ;
 - KABORE Kiswendsida Cédric : qualité, tests et recette.
 
-Les contributions applicatives et les tests correspondants sont présents sur `main`. La PR #5 porte les livrables documentaires de cette contribution ; elle est ouverte en brouillon pour revue et n'est pas fusionnée.
+Les contributions applicatives et les tests correspondants sont présents sur `main`. La PR #5 porte les livrables documentaires de cette contribution ; elle a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après réussite des jobs Linux et Windows du run 52292514946.
 
 ## 4. Architecture et réalisation
 
@@ -64,7 +64,7 @@ Le journal ne commence que le 25 décembre. Les 12 clôtures sont intervenues da
 
 Le dossier de cadrage décrit le thème F6 du groupe 4 comme un service de notification séparé consommant une file, et le thème F10 du groupe 5 comme un point d'entrée sur une API existante. Le groupe 3 a retenu un port de notification et un adaptateur USSD appelant le même cœur métier.
 
-Aucun rapport technique, dépôt ou compte rendu d'échange des groupes 4 et 5 n'a été fourni. Les avantages, difficultés et résultats comparés ne peuvent donc pas être affirmés. Les fiches préparatoires restent explicitement ouvertes dans `docs/comparaison-groupes.md`.
+Aucun rapport technique, dépôt ou compte rendu d'échange des groupes 4 et 5 n'a été fourni. Les avantages, difficultés et résultats comparés ne peuvent donc pas être affirmés. Les fiches préparatoires restent disponibles dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté sur décision du groupe, sans dispense attestée.
 
 ## 8. Limites connues
 
