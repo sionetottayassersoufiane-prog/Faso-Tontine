@@ -1,49 +1,40 @@
-# Suivi Kanban — groupe 3
+# Kanban — Groupe 3
 
-Tableau de suivi : https://trello.com/b/jbwMaKao/faso-tontine
+Tableau Trello : https://trello.com/b/jbwMaKao/faso-tontine
 
-## Colonnes et limites
+Colonnes : À faire, Analyse, En cours, Revue, Test, Terminé. Limites : 2 cartes en « En cours », 2 en « Revue ».
 
-Le tableau comporte six colonnes, dans cet ordre :
+## Règles d'équipe
 
-1. À faire
-2. Analyse
-3. En cours
-4. Revue
-5. Test
-6. Terminé
+- On tire une carte seulement quand une place se libère.
+- Si « Revue » est pleine, on relit avant de commencer autre chose.
+- L'auteur ne relit pas sa propre carte.
+- 15 minutes par séance sont consacrées aux cartes bloquées.
 
-Limites de travail en cours : **2 cartes maximum dans « En cours »** et **2 cartes maximum dans « Revue »**.
+## Indicateurs issus du journal Trello
 
-## Règles de circulation
+La source utilisée est le journal de 89 événements (32 créations et 57 déplacements) extrait jusqu'au 28/12/2026 à 09:13:21 UTC et publié dans [docs/kanban-preuves](kanban-preuves/README.md).
 
-- Une nouvelle carte est tirée uniquement lorsqu'une place se libère.
-- Lorsque « Revue » atteint sa limite, l'équipe relit les cartes avant d'en démarrer une nouvelle.
-- L'auteur d'une carte ne réalise pas sa propre relecture.
-- Les cartes bloquées sont examinées pendant la revue de flux.
+- **Lead time moyen : 70,08 h, soit 2,92 jours, sur 12 cartes terminées.**
+- **Cycle time strict : non calculable.** Aucune des 12 cartes terminées n'a de passage « En cours » enregistré.
+- **Délai de remplacement : 62,36 h (2,60 jours), sur 7 cartes** ayant une première phase active observée (En cours, Revue ou Test). Ce délai inclut l'attente et les réouvertures ; ce n'est pas du temps de travail effectif ni un cycle time strict.
 
-## Revue de flux
+## Limites et transparence
 
-À chaque séance, prévoir une revue de flux de 15 minutes. Le compte rendu doit mentionner la date réelle de la séance, les cartes examinées, les blocages constatés et les décisions prises. Ne pas reconstituer les dates après coup.
+- Le journal Trello commence le 25/12/2026 : aucune observation historique n'est disponible pour les 19–24 décembre.
+- Les 12 cartes terminées ont été déplacées en une seule mise à jour le 28/12. Le lead time mesure donc la durée entre création de la carte et son dernier passage à Terminé dans le tableau ; il ne représente pas la durée réelle du travail.
+- Les vues du tableau dans `docs/kanban-preuves/` sont des reconstitutions fondées sur les événements, pas des captures d'écran natives.
+- Le calendrier des échéances a été corrigé le 28/12 ; cette correction n'antidate pas les dates réelles de création et de déplacement.
 
-## Historique des cartes et mesures
+## Fichiers de preuve
 
-Le fichier `docs/cartes.csv` contient les cartes, leurs responsables et une colonne de date pour chaque étape. Saisir une date au format `AAAA-MM-JJ` uniquement le jour où la carte entre dans l'étape correspondante.
+- [Historique des événements](kanban-preuves/historique.csv)
+- [Cartes, responsables et délais calculés](kanban-preuves/cartes.csv)
+- [Effectifs journaliers](kanban-preuves/effectifs.csv)
+- [Diagramme de flux cumulé](kanban-preuves/flux-cumule.svg)
+- [Calendrier corrigé du 19 au 28 décembre](kanban-preuves/calendrier-19-28.csv)
+- [Guide des preuves et vues reconstituées](kanban-preuves/README.md)
 
-Lancer ensuite :
+## Outil de calcul
 
-```bash
-java docs/FluxKanban.java docs/cartes.csv
-```
-
-L'outil calcule :
-- le **lead time** : de « À faire » à « Terminé » ;
-- le **cycle time** : de « En cours » à « Terminé » ;
-- les moyennes des délais calculables ;
-- le diagramme de flux cumulé `docs/flux-cumule.svg`, dès que des dates réelles sont renseignées.
-
-Les cellules de dates laissées vides ne constituent pas des preuves de passage : elles doivent être complétées au fil du travail, à partir du tableau réellement tenu à jour.
-
-## Captures et compte rendu
-
-Conserver une capture datée du tableau à chaque séance et ajouter au rapport les captures réellement prises. Le présent fichier décrit les règles de suivi ; il ne remplace ni les captures, ni les comptes rendus des séances.
+Le programme `docs/FluxKanban.java` reste disponible pour calculer des délais à partir d'un CSV conforme à son format. Le fichier `docs/cartes.csv` de cette branche est un gabarit de saisie vierge ; il ne remplace pas le journal Trello réel référencé ci-dessus. Les données réelles et les indicateurs publiés proviennent exclusivement de `docs/kanban-preuves/`.
