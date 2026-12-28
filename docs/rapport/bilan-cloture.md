@@ -1,8 +1,8 @@
 # Bilan de clôture technique — FasoTontine G3
 
 **Branche :** `main`  
-**Commit contrôlé :** [938c7db63c42c4fc82662a17e46bda183d970dd2](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/commit/938c7db63c42c4fc82662a17e46bda183d970dd2)  
-**CI :** [run 52399184197 — n° 139 — succès](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52399184197)
+**Commit documentaire contrôlé :** [e18079aefa4bec9f95a57c4e2ae5bdaed2f04c63](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/commit/e18079aefa4bec9f95a57c4e2ae5bdaed2f04c63)  
+**CI de ce commit :** [run 52405824696 — n° 141 — succès](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52405824696)
 
 ## Vérifications réalisées
 
@@ -11,7 +11,7 @@
 - Le rapport qualité de Cédric documente 82 tests réussis, 0 ignoré, 0 échec et 0 erreur.
 - La CI du commit documentaire contrôlé ci-dessus est terminée avec succès.
 - L'autorisation de Java est confirmée par le chef de projet comme accord donné par l'enseignant ; aucune pièce écrite n'est jointe.
-- La fiche de comparaison et la coévaluation sont laissées de côté conformément à la consigne du groupe ; elles ne sont pas déclarées réalisées.
+- La fiche de comparaison et la coévaluation sont laissées de côté conformément à la consigne du professeur ; elles ne sont pas déclarées réalisées.
 - Les indicateurs Kanban historiques sont datés du 28/12/2026 à 09:13:21 UTC et ne décrivent pas l'état actuel des cartes.
 
 ## Publication GitHub
