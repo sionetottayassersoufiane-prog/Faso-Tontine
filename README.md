@@ -52,7 +52,7 @@ Période déclarée : 19–28 décembre 2026. Les PR 1, 2, 3 et 5 sont fusionné
 - [Kanban et preuves](docs/kanban-preuves/README.md)
 - [Calcul des délais](docs/kanban.md)
 
-Le rapport qualité documente 82 tests réussis. La CI de la PR 5 a réussi sur Linux et Windows ([run 52292514946](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52292514946)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. Accord écrit concernant Java, recette physique et remise officielle non attestés. Les comparaisons G4/G5 sont laissées de côté par décision du groupe.
+Le rapport qualité documente 82 tests réussis. La CI de la PR 5 a réussi sur Linux et Windows ([run 52292514946](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52292514946)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. L'autorisation de Java est confirmée par le chef de projet (pièce écrite non jointe). Les comparaisons G4/G5 sont mises de côté par décision du groupe. La recette physique et la remise officielle restent à effectuer.
 
 
 **Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
