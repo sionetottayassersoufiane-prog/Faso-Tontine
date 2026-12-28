@@ -2,7 +2,8 @@
 
 **Version documentaire : 28 décembre 2026**  
 **Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine  
-**Tableau de suivi :** https://trello.com/b/jbwMaKao/faso-tontine
+**Tableau de suivi :** https://trello.com/b/jbwMaKao/faso-tontine  
+**PR documentaire :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/5
 
 ## 1. Contexte et objectif
 
@@ -29,7 +30,7 @@ Le dossier de répartition attribue les responsabilités suivantes :
 - KOARA Dorianne : coordination Kanban, cadrage, documentation et secrétariat ;
 - KABORE Kiswendsida Cédric : qualité, tests et recette.
 
-Les fichiers applicatifs et les tests correspondants sont intégrés dans le dépôt. Les PR #2 et #3 sont fusionnées selon le suivi documentaire du projet. La PR #4 porte les livrables documentaires de cette contribution et reste ouverte pour la revue de Yasser.
+Les contributions applicatives et les tests correspondants sont présents sur `main`. La PR #5 porte les livrables documentaires de cette contribution ; elle est ouverte en brouillon pour revue et n'est pas fusionnée.
 
 ## 4. Architecture et réalisation
 
@@ -41,9 +42,11 @@ L'ADR-001 documente l'écart au cadre initial Python/Flask/SQLAlchemy au profit 
 
 ## 5. Tests et qualité
 
-Le rapport de Cédric documente le comptage des suites et le résultat final : **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Les tests couvrent les règles RG01 à RG11, les notifications F6, le menu USSD F10, les reçus et QR FasoVerify, l'architecture, le scénario Song-Taaba avec PostgreSQL et les pages web.
+Le rapport de Cédric publié sur `main` documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Les tests couvrent les règles métier, notifications F6, menu USSD F10, reçus et QR FasoVerify, architecture, scénario Song-Taaba avec PostgreSQL et pages web.
 
 Le commit de `main` examiné pour cette mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose d'une exécution GitHub Actions terminée avec succès (run 52273074286). Le rapport qualité décrit également les exécutions Linux et Windows et les contrôles PDF/QR réactivés.
+
+La vérification GitHub Actions de la PR documentaire #5 (run 52291547863) est elle aussi terminée avec succès. Elle valide le workflow associé à la PR, mais ne doit pas être confondue avec une nouvelle exécution des 82 tests applicatifs.
 
 Ces résultats automatisés ne remplacent pas les essais physiques encore listés dans le registre qualité : QR photographié avec un téléphone, recette complète sur poste utilisateur, macOS et montée en charge.
 
@@ -75,6 +78,6 @@ Ces limites doivent être prises en compte avant tout déploiement réel.
 
 ## 9. Conclusion
 
-Le dépôt contient l'application, les tests automatisés, le guide d'installation, le rapport qualité, les décisions d'architecture et les livrables documentaires de cadrage et de conception. La CI du commit de référence est réussie et les 82 tests rapportés par le responsable qualité sont passés.
+Le dépôt contient l'application, les tests automatisés, le guide d'installation, le rapport qualité, les décisions d'architecture et les livrables documentaires de cadrage et de conception. La CI du commit de référence est réussie et les 82 tests rapportés par le responsable qualité sont passés. La vérification automatique de la PR #5 est également réussie.
 
-La documentation est consolidée pour revue. Les seules conclusions que le groupe ne peut pas produire de manière autonome sans preuve supplémentaire concernent l'échange et la comparaison factuelle avec G4/G5, la validation de l'ADR-001 par l'encadrant et les essais physiques non réalisés.
+La documentation est consolidée pour revue. Les points qui nécessitent encore des preuves ou actions externes concernent l'échange et la comparaison factuelle avec G4/G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
