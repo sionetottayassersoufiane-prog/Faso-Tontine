@@ -1,15 +1,15 @@
 # Conception — UML et maquettes
 
-Les fichiers PlantUML de ce dossier décrivent la conception cible du groupe 3 :
+Les sources PlantUML de ce dossier ont été rapprochées des noms de services, ports et adaptateurs présents dans le dépôt :
 
-- `architecture.puml` : séparation des adaptateurs entrants, du cœur et des adaptateurs sortants ;
-- `cas-utilisation.puml` : acteurs et cas d'utilisation ;
-- `classes.puml` : principales entités du domaine ;
-- `donnees.puml` : modèle relationnel ;
-- `sequence-cotisation.puml` et `sequence-versement.puml` : scénarios de cotisation et de versement.
+- `cas-utilisation.puml` : acteurs, droits et cas d'utilisation ;
+- `classes.puml` : entités principales et relations ;
+- `donnees.puml` : modèle relationnel PostgreSQL ;
+- `architecture.puml` : architecture hexagonale et adaptateurs ;
+- `sequence-cotisation.puml` : encaissement, pénalité, reçu et notification ;
+- `sequence-versement.puml` : contrôles avant versement ;
+- `st.iuml` : style commun des diagrammes.
 
-Les maquettes textuelles des écrans sont dans [maquettes.md](maquettes.md).
+Les diagrammes sont des sources modifiables. Ils décrivent les principaux composants observés dans le dépôt ; ils ne remplacent pas la lecture des classes Java et du schéma SQL pour vérifier chaque détail.
 
-**Attention :** ces diagrammes proviennent du dossier de conception personnel. Ils expriment la cible fonctionnelle et ne prouvent pas que tous les adaptateurs dessinés sont présents dans le dépôt. La revue du 26/12/2026 constate notamment l'absence de `src/entree` et de plusieurs classes référencées par l'assemblage. Il faut donc les lire comme des documents de conception à rapprocher de l'implémentation, pas comme une photographie complète du logiciel exécutable.
-
-Les sources `.puml` sont conservées pour permettre les corrections et la génération ultérieure des rendus.
+Les maquettes fonctionnelles et les écrans recensés sont décrits dans [maquettes.md](maquettes.md). Les captures PNG du dossier personnel n'ont pas été recopiées dans ce répertoire GitHub dans cette mise à jour ; elles restent dans l'archive de livrables remise pour le projet. Elles ne doivent pas être présentées comme des captures natives de Trello.
