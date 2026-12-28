@@ -37,4 +37,8 @@ La source utilisée est le journal de 89 événements (32 créations et 57 dépl
 
 ## Outil de calcul
 
-Le programme `docs/FluxKanban.java` reste disponible pour calculer des délais à partir d'un CSV conforme à son format. Le fichier `docs/cartes.csv` de cette branche est un gabarit de saisie vierge ; il ne remplace pas le journal Trello réel référencé ci-dessus. Les données réelles et les indicateurs publiés proviennent exclusivement de `docs/kanban-preuves/`.
+Le programme `docs/FluxKanban.java` lit le journal réel. Depuis la racine : `java docs/FluxKanban.java` (JDK 17). Pour exporter un diagramme distinct : `java docs/FluxKanban.java docs/kanban-preuves/historique.csv flux-verification.svg`. Le CSV `docs/cartes.csv` reste un gabarit historique ; il ne sert pas aux calculs publiés.
+
+Les mesures constituent un instantané arrêté au 28 décembre à 09:13:21 UTC, conservé pour cohérence avec le rapport. Les changements de clôture ultérieurs ne sont pas antidatés.
+
+Les comparaisons G4/G5 sont mises de côté par décision du groupe, sans dispense attestée.
