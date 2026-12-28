@@ -1,79 +1,71 @@
-# État des livrables — FasoTontine
+# État des livrables — FasoTontine, groupe 3
 
-**Revue du dépôt :** 26/12/2026  
-**Référence :** branche `docs/doriane-kanban-flux`, PR #4 vers `main`.
+**Revue documentaire : 28/12/2026**  
+**Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine  
+**PR de documentation :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/4
 
-Ce document distingue les éléments présents dans le dossier personnel, les fichiers publiés sur GitHub et les preuves qui manquent. Il ne transforme pas une intention ou une mention du rapport de travail en validation.
+## 1. État du code et intégration des membres
 
-## 1. Contribution déjà publiée avant cette mise à jour
+La branche `main` a évolué depuis la première revue documentaire. L'arborescence actuelle contient désormais :
 
-Trois commits avaient déjà été publiés dans la branche :
+- le point d'entrée `src/demarrage/Main.java` et l'assemblage `Composition.java` / `Services.java` ;
+- les adaptateurs entrants sous `src/entree` (pages web, API REST, menu USSD) ;
+- les services d'authentification, de cotisations, de notifications, de reçus, de tontines et de tours ;
+- les adaptateurs de sortie JDBC et techniques sous `src/sortie` ;
+- le schéma PostgreSQL et les ressources ;
+- les tests unitaires et d'intégration sous `tests/` ;
+- les scripts de lancement et de tests pour Windows et Linux.
 
-1. `de56e837` — ajout de `docs/FluxKanban.java` ;
-2. `d70560b4` — ajout de `docs/cartes.csv` ;
-3. `1eefbe9c` — ajout de `docs/kanban.md`.
+Les contributions de Yasser, Nandja et Cédric sont déjà présentes sur `main`. Cette PR documentaire ne les réécrit pas et les conserve par intégration de l'état actuel de `main`.
 
-Ces trois commits sont conservés et ne sont pas recréés.
+## 2. Construction et tests automatisés
 
-## 2. État du code source observé
+Le rapport qualité de Cédric documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**, incluant les tests métier, notifications, USSD, FasoVerify, architecture, scénario PostgreSQL et pages web. Il précise que les tests PDF/QR auparavant ignorés ont été réactivés et passent sur Linux et Windows.
 
-Le dépôt contient des classes du domaine sous `src/domaine/modele`, `src/domaine/port` et `src/domaine/service`, des adaptateurs techniques sous `src/sortie`, deux classes d'assemblage sous `src/demarrage` et le schéma SQL sous `src/ressources/schema.sql`.
+Le commit de `main` examiné lors de cette mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose également d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52273074286). Cela confirme le statut de la CI sur ce commit ; ce constat ne remplace pas une recette physique.
 
-La revue de l'arborescence et des références du code relève les éléments suivants :
+## 3. Documentation de cadrage et de conception
 
-- `pom.xml` définit `demarrage.Main` comme classe principale, mais `src/demarrage/Main.java` n'est pas présent ;
-- `src/entree` n'est pas présent dans l'arborescence examinée ;
-- `Composition.java` référence notamment `CanalSimule`, `ServiceAuthentification` et `ServiceNotifications`, qui ne figurent pas dans les fichiers du dépôt examinés ;
-- le répertoire `tests/`, déclaré dans `pom.xml`, n'est pas présent dans l'arborescence examinée.
+Les livrables documentaires de cette contribution sont présents dans `docs/` :
+- note de cadrage et cahier des charges ;
+- diagrammes de cas d'utilisation, classes, données, architecture hexagonale et séquences ;
+- maquettes fonctionnelles ;
+- suivi Kanban, fiches de comparaison et rapport de synthèse.
 
-En conséquence, la construction complète, le lancement de l'application et la suite de tests du produit ne peuvent pas être validés à partir de cet état du dépôt. Cette revue ne modifie pas les contributions de code des autres membres.
+Les diagrammes expriment le modèle fonctionnel et technique du projet. Ils doivent rester cohérents avec les classes et services effectivement présents dans le code. Les captures d'écran du dossier personnel ne sont pas assimilées à des captures natives de l'outil Trello.
 
-## 3. Outil Kanban
+## 4. Indicateurs Kanban
 
-Le programme Java est présent et son lancement avec le CSV fourni ne permet pas de calculer des délais, car toutes les dates sont vides. Aucun lead time moyen, cycle time moyen ou diagramme de flux cumulé fondé sur des données réelles ne peut donc être communiqué.
+Les événements Trello publiés dans `docs/kanban-preuves/` permettent de rapporter :
+- lead time moyen : **70,08 heures (2,92 jours) sur 12 cartes** ;
+- cycle time strict : **non calculable**, faute de passage « En cours » enregistré pour les 12 cartes terminées ;
+- délai entre première phase active observée et « Terminé » : **62,36 heures (2,60 jours) sur 7 cartes**, indicateur de remplacement incluant attente et réouvertures.
 
-Le dossier personnel demande de saisir les dates au moment où les cartes changent réellement de colonne et de conserver des captures datées. Aucune date ne doit être inventée ou reconstruite après coup.
+Le journal commence le 25 décembre et les 12 cartes ont été déplacées vers « Terminé » dans une seule mise à jour le 28 décembre. Les indicateurs décrivent donc le tableau et ne mesurent pas le temps de travail effectif. Les vues sont explicitement des reconstitutions, pas des captures natives.
 
-## 4. Note de cadrage, cahier des charges et conception
+## 5. Tests et limites restantes
 
-Les documents de cadrage et de spécification sont publiés sous `docs/`. Les diagrammes UML et les maquettes sont conservés comme documents de conception. Ils décrivent la cible fonctionnelle ; les adaptateurs entrants représentés ne sont pas tous présents dans le code actuellement publié.
+La réussite des tests automatisés et de la CI ne clôt pas les essais manuels suivants :
+- lecture d'un QR code photographié avec un vrai téléphone ;
+- recette utilisateur complète sur une machine physique neuve ;
+- essais macOS et montée en charge.
 
-## 5. Rapport et résultats de tests
+Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md`.
 
-Le dossier personnel contient un rapport de travail qui mentionne un relevé du 24/12/2026 de 53 tests réussis sur 53. Toutefois, les fichiers de tests correspondants et les journaux d'exécution ne sont pas présents dans l'arborescence examinée. Ce chiffre est donc une information du rapport de travail, pas un résultat que le dépôt permet de reproduire ou de vérifier à cette date.
+Les limites techniques déclarées dans le rapport qualité incluent les notifications simulées, l'absence de HTTPS intégré, les sessions conservées en mémoire et l'absence de vérification du numéro par SMS. Le projet est un prototype pédagogique, pas un service financier prêt pour la production.
 
-Le rapport de travail mentionne également des écrans web et USSD. La revue du dépôt ne retrouve pas les adaptateurs entrants correspondants. Ces passages ne doivent pas être présentés comme validés par le dépôt tant que le code et les preuves de recette ne sont pas publiés.
+## 6. Comparaison avec les groupes 4 et 5
 
-## 6. Fiches de comparaison — groupes 4 et 5
+Le dossier indique les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document source des groupes 4 et 5 n'a été fourni. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les conclusions comparatives restent à compléter avec des informations confirmées par les groupes concernés.
 
-Le dossier identifie les thèmes de comparaison :
-- groupe 4 : F6 notifications, approche microservices ;
-- groupe 5 : F10 accès USSD, approche client-serveur mobile.
+## 7. Validation de l'architecture et remise
 
-Il ne contient pas de dépôt, de documentation technique ou de compte rendu de discussion vérifiable de ces groupes. Les fiches comparatives ne peuvent donc pas être complétées sur les choix réels, les avantages et les difficultés de leurs architectures sans source supplémentaire. Les espaces non renseignés doivent rester ouverts plutôt que d'être remplis par supposition.
+L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») reste explicitement au statut « à faire valider par l'encadrant » dans `docs/decisions.md`. Aucun nom d'encadrant ni établissement n'est renseigné dans les éléments remis. Aucune validation n'est présumée.
 
-## 7. Informations restant à obtenir
+La remise officielle au professeur et la recette manuelle finale ne sont pas réalisées par cette PR. Elles doivent être effectuées par l'équipe selon le processus pédagogique.
 
-- validation effective de l'ADR-001 par l'encadrant ;
-- nom de l'encadrant et établissement, absents des champs du dossier ;
-- dates réelles des cartes, captures du Kanban et comptes rendus de revue ;
-- éléments techniques publics ou comptes rendus des groupes 4 et 5 ;
-- classes et adaptateurs manquants, ainsi que les tests annoncés ;
-- preuve de compilation et de recette sur une machine propre.
+## 8. Conclusion
 
+Le dépôt contient désormais le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. La CI du commit examiné est réussie et le rapport qualité détaille les 82 tests passés.
 
-## 9. Vérification de l'outil de flux après correction
-
-La mesure a été ajustée pour afficher « non calculable » au lieu d'une moyenne artificielle de 0,0 jour lorsqu'aucune carte ne possède les dates de début et de fin nécessaires.
-
-Une copie locale reproduisant la version de la branche a été compilée avec le JDK 21 et exercée avec des données de test temporaires :
-- une carte terminée sur six jours calendaires : lead time de 5 jours et cycle time de 3 jours ;
-- une carte sans date : délais annoncés comme non calculables et aucun diagramme produit ;
-- des dates en ordre chronologique incorrect : ligne rejetée avec un message d'erreur ;
-- avec une carte datée : génération du SVG vérifiée dans le répertoire temporaire.
-
-Ces données de test étaient artificielles et n'ont pas été ajoutées au CSV du projet. Elles vérifient le comportement du programme, pas les délais réels de l'équipe. La version cible du projet est Java 17 ; l'essai local a été fait avec Java 21.
-
-## 10. Conclusion de la revue
-
-Les documents de cadrage, de spécification, de conception et de suivi peuvent être publiés comme livrables documentaires. En revanche, le rapport global ne peut pas être qualifié de final ni l'application de fonctionnelle et testée tant que les absences relevées et les preuves manquantes ne sont pas résolues. La PR reste destinée à la revue finale de Yasser et n'est pas fusionnée.
+Les livrables documentaires de cette PR peuvent être relus par Yasser. Les points qui restent réellement dépendants d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
