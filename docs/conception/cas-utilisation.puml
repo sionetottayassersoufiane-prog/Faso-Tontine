@@ -1,0 +1,44 @@
+@startuml 1_cas_utilisation
+!include st.iuml
+left to right direction
+actor Membre as M
+actor "Trésorier" as T
+actor "Présidence" as P
+actor "Opérateur Mobile Money\n(simulé)" as O
+actor "Passerelle de messages\n(simulée)" as G
+M <|- T
+T <|- P
+rectangle FasoTontine {
+ usecase "S'authentifier (téléphone + PIN)" as A
+ usecase "Consulter sa situation\net ses reçus" as C
+ usecase "Choisir son canal" as K
+ usecase "Payer par USSD" as U
+ usecase "Encaisser une cotisation" as E
+ usecase "Appliquer une pénalité" as PE
+ usecase "Relancer les retardataires" as R
+ usecase "Verser la cagnotte" as V
+ usecase "Corriger une opération" as CO
+ usecase "Gérer tontine et membres" as GT
+ usecase "Ordonner / tirer les tours" as TO
+ usecase "Vérifier un reçu" as VR
+ usecase "Notifier les membres" as N
+}
+M -- C
+M -- K
+M -- U
+T -- E
+T -- R
+T -- V
+T -- CO
+P -- GT
+P -- TO
+P -- VR
+C ..> A : <<include>>
+E ..> A : <<include>>
+V ..> A : <<include>>
+PE ..> E : <<extend>>
+E ..> N : <<include>>
+V ..> N : <<include>>
+U -- O
+N -- G
+@enduml

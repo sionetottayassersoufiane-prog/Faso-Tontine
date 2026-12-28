@@ -1,0 +1,66 @@
+@startuml 6_modele_donnees
+!include st.iuml
+left to right direction
+hide circle
+hide empty methods
+entity tontines {
+* id <<PK>>
+nom, montant, periodicite
+max_membres, date_debut
+}
+entity membres {
+* id <<PK>>
+tontine_id <<FK>>
+nom, telephone, role
+actif, canal, email, sexe
+}
+entity comptes {
+* telephone <<PK>>
+empreinte_pin, echecs
+bloque_jusqua
+}
+entity operations {
+* id <<PK>>
+tontine_id, membre_id, auteur_id <<FK>>
+origine_id <<FK>>
+periode, type, montant
+date_operation, motif, reference
+}
+entity tours {
+* tontine_id, periode <<PK>>
+beneficiaire_id <<FK>>
+}
+entity traces_ordre {
+* id <<PK>>
+tontine_id, auteur_id <<FK>>
+date_trace, description
+}
+entity messages {
+* id <<PK>>
+membre_id <<FK>>
+cle (unique), type, texte
+statut, tentatives, canal_utilise
+}
+entity recus {
+* id <<PK>>
+operation_id <<FK, unique>>
+code, jeton (uniques)
+nature, montant, penalite_due
+}
+entity verifications_recus {
+* id <<PK>>
+tontine_id, acteur_id, recu_id <<FK>>
+resultat, date_verification
+}
+tontines ||--o{ membres
+tontines ||--o{ operations
+tontines ||--o{ tours
+tontines ||--o{ traces_ordre
+membres ||--o{ operations
+membres ||--o{ messages
+membres ||--o{ tours
+operations |o--o| operations : corrige
+operations ||--o| recus
+recus |o--o{ verifications_recus
+comptes ||..o{ membres : telephone
+@enduml
