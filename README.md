@@ -39,3 +39,17 @@ Puis exécuter :
 - [Registre des anomalies et limites](docs/qualite/anomalies-et-limites.md)
 - [Inventaire des dépendances du cœur métier](docs/qualite/dependances.txt)
 - [Sources LaTeX autonomes du guide et du rapport](docs/qualite/source/README.md)
+
+## Dossier du groupe 3
+
+Période déclarée : 19–28 décembre 2026. Les PR 1, 2, 3 et 5 sont fusionnées. Le lot documentaire a été intégré par le commit `b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d`.
+
+- [Note de cadrage](docs/note-de-cadrage.md)
+- [Cahier des charges](docs/cahier-des-charges.md)
+- [Conception UML](docs/conception/README.md)
+- [Synthèse](docs/rapport/synthese-projet.md)
+- [État des livrables](docs/rapport/etat-des-livrables.md)
+- [Kanban et preuves](docs/kanban-preuves/README.md)
+- [Calcul des délais](docs/kanban.md)
+
+Le rapport qualité documente 82 tests réussis. La CI de la PR 5 a réussi sur Linux et Windows ([run 52292514946](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52292514946)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. Accord écrit concernant Java, recette physique et remise officielle non attestés. Les comparaisons G4/G5 sont laissées de côté par décision du groupe.
