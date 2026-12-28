@@ -1,63 +1,35 @@
-# Maquettes fonctionnelles
+# Maquettes et écrans — FasoTontine
 
-Ces maquettes reprennent les écrans proposés dans le dossier de conception. Elles sont des prototypes fonctionnels décrits, pas une preuve de présence des pages dans la version du dépôt examinée.
+Le dossier de livrables du groupe contient des vues web (ordinateur) et mobile. Cette page décrit leur périmètre fonctionnel et sert de légende aux captures conservées dans l'archive `FasoTontine_G03_Livrables.zip`.
 
-## 1. Suivi des cotisations
+## Parcours d'accès
 
-```text
-┌──────────────────────────────────────┐
-│             COTISATIONS              │
-├──────────────────────────────────────┤
-│ Période 2                 [Afficher] │
-│ Collecté : ... FCFA       Attendu : ...│
-├──────────────────────────────────────┤
-│ Awa                         Payé     │
-│ Salif                       En retard│
-├──────────────────────────────────────┤
-│ Mode de paiement : [___________]     │
-│ Référence :       [___________]      │
-│                         [Encaisser]  │
-└──────────────────────────────────────┘
-```
+- **Connexion / première connexion** : saisie du numéro et du code PIN, avec choix initial du PIN selon le parcours.
+- **Vue d'ensemble** : état général de la tontine, période, échéance et cagnotte.
+- **Mes tontines / Mon espace** : sélection de la tontine, profil, canal de notification et informations personnelles.
 
-L'écran met en avant la période, le montant collecté et le statut des membres avant le formulaire d'encaissement.
+## Gestion de la tontine
 
-## 2. Calendrier des bénéficiaires
+- **Membres** : recherche, inscription, modification et désactivation selon les règles de gestion.
+- **Cotisations** : état par membre et période, encaissement, référence, pénalité et relance des impayés.
+- **Calendrier** : bénéficiaires, ordre de passage et versement de la cagnotte.
+- **Opérations** : journal des mouvements et corrections par écriture inverse.
 
-```text
-┌──────────────────────────────────────┐
-│              CALENDRIER              │
-├──────────────────────────────────────┤
-│ Période 1 — Bénéficiaire       Versé │
-│ Période 2 — Bénéficiaire      Verser │
-│ Période 3 — Bénéficiaire      Verser │
-├──────────────────────────────────────┤
-│ Historique de l'ordre                 │
-│                         [Tirer au sort]│
-└──────────────────────────────────────┘
-```
+## Notifications et justificatifs
 
-L'écran permet de consulter les bénéficiaires et de distinguer les périodes déjà versées.
+- **Messages / notifications** : file d'attente, statut, canal utilisé et renvoi d'un message en échec.
+- **Mes reçus** : liste des reçus et téléchargement du PDF A5.
+- **Vérifier un paiement** : saisie d'un code ou import d'une image QR ; la réponse est recalculée depuis les opérations enregistrées.
 
-## 3. Menu USSD simulé
+## Accès USSD simulé
 
-```text
-┌──────────────────────────────────────┐
-│              SONG-TAABA              │
-├──────────────────────────────────────┤
-│ 1. Mon solde                         │
-│ 2. Prochaine échéance                │
-│ 3. Prochain bénéficiaire             │
-│ 4. Payer                             │
-│ 5. Mon dernier reçu                  │
-│ 6. Vérifier un reçu (présidence)     │
-├──────────────────────────────────────┤
-│ Saisie : [__]                [Envoyer]│
-└──────────────────────────────────────┘
-```
+Le menu USSD propose la consultation du solde, de l'échéance, du prochain bénéficiaire, le paiement simulé et le dernier reçu. La présidence dispose d'une fonction de vérification de reçu. Le parcours reste une simulation pédagogique et ne se connecte pas à un opérateur télécom.
 
-Le menu utilise des choix numérotés et reste simulé dans le projet.
+## Inventaire des vues dans l'archive
 
-## 4. Limite de validation
+Les fichiers suivants sont présents dans le dossier de livrables, mais ne sont pas tous publiés individuellement dans ce dépôt :
 
-Les captures d'écran présentes dans le dossier personnel ne sont pas incluses ici comme preuve d'une interface actuellement exécutable : le dépôt source examiné ne contient pas encore les adaptateurs entrants. Les maquettes devront être comparées aux pages réellement livrées après leur intégration.
+- mobile : `mobile_connexion.png`, `mobile_apercu.png`, `mobile_membres.png`, `mobile_cotisations.png`, `mobile_calendrier.png`, `mobile_operations.png`, `mobile_notifications.png`, `mobile_ussd.png`, `mobile_verification.png`, `mobile_moi.png`, `mobile_moi-recus.png` ;
+- bureau : `bureau_apercu.png`, `bureau_connexion.png`, `bureau_membres.png`, `bureau_cotisations.png`, `bureau_calendrier.png`, `bureau_operations.png`, `bureau_notifications.png`, `bureau_ussd.png`, `bureau_verification.png`, `bureau_moi.png`, `bureau_moi-recus.png`.
+
+Les images sont des captures du produit exécuté selon le rapport remis ; elles ne doivent pas être confondues avec les vues Trello reconstituées. Le rapport de synthèse présente les limites de validation manuelle restantes.
