@@ -11,7 +11,7 @@
 - Le rapport qualité de Cédric documente 82 tests réussis, 0 ignoré, 0 échec et 0 erreur.
 - La CI du commit actuel de `main` est terminée avec succès.
 - L'autorisation de Java est confirmée par le chef de projet comme accord donné par l'enseignant ; aucune pièce écrite n'est jointe.
-- Les comparaisons G4/G5 sont mises de côté par décision du groupe et ne sont pas déclarées réalisées.
+- La fiche de comparaison et la coévaluation sont laissées de côté conformément à la consigne du professeur ; elles ne sont pas à produire pour cette clôture.
 - Les indicateurs Kanban historiques sont datés du 28/12/2026 à 09:13:21 UTC et ne décrivent pas l'état actuel des cartes.
 
 ## Publication GitHub
