@@ -53,5 +53,5 @@ Période déclarée : 19–28 décembre 2026. Les PR 1, 2, 3 et 5 sont fusionné
 - [Calcul des délais](docs/kanban.md)
 - [Bilan de clôture technique](docs/rapport/bilan-cloture.md)
 
-Le rapport qualité documente 82 tests réussis. La CI de la PR 5 a réussi sur Linux et Windows ([run 52292514946](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52292514946)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. L'autorisation de Java est confirmée par le chef de projet (pièce écrite non jointe). Les comparaisons G4/G5 sont mises de côté par décision du groupe. La recette physique et la remise officielle restent à effectuer.
+Le rapport qualité documente 82 tests réussis. La CI du commit de référence actuel est vérifiée dans [run 52397504086](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52397504086). Le logiciel est un prototype pédagogique : paiements et notifications simulés. L'autorisation de Java est confirmée par le chef de projet (pièce écrite non jointe). Les comparaisons G4/G5 sont mises de côté par décision du groupe. La recette physique et la remise officielle restent à effectuer. Les fichiers PDF, le PowerPoint et les images de rendu du paquet de clôture ne sont pas encore tous publiés comme binaires dans ce dépôt.
 
