@@ -2,46 +2,47 @@
 
 **Revue documentaire : 28/12/2026**  
 **Dépôt :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine  
-**PR de documentation :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/4
+**PR de documentation :** https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/pull/5
 
 ## 1. État du code et intégration des membres
 
-La branche `main` a évolué depuis la première revue documentaire. L'arborescence actuelle contient désormais :
-
+La branche `main` examinée lors de cette revue contient désormais :
 - le point d'entrée `src/demarrage/Main.java` et l'assemblage `Composition.java` / `Services.java` ;
 - les adaptateurs entrants sous `src/entree` (pages web, API REST, menu USSD) ;
-- les services d'authentification, de cotisations, de notifications, de reçus, de tontines et de tours ;
+- les services métier, d'authentification, de cotisations, de notifications, de reçus, de tontines et de tours ;
 - les adaptateurs de sortie JDBC et techniques sous `src/sortie` ;
 - le schéma PostgreSQL et les ressources ;
 - les tests unitaires et d'intégration sous `tests/` ;
 - les scripts de lancement et de tests pour Windows et Linux.
 
-Les contributions de Yasser, Nandja et Cédric sont déjà présentes sur `main`. Cette PR documentaire ne les réécrit pas et les conserve par intégration de l'état actuel de `main`.
+Les contributions applicatives déjà intégrées sur `main` sont conservées. La PR #5 porte uniquement les livrables documentaires listés dans sa description ; elle ne remplace pas le travail applicatif des autres membres.
 
 ## 2. Construction et tests automatisés
 
-Le rapport qualité de Cédric documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**, incluant les tests métier, notifications, USSD, FasoVerify, architecture, scénario PostgreSQL et pages web. Il précise que les tests PDF/QR auparavant ignorés ont été réactivés et passent sur Linux et Windows.
+Le rapport qualité de Cédric, publié dans `docs/qualite/rapport-cedric.md`, documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Il détaille les suites métier, notifications, USSD, reçus/QR, architecture, scénario PostgreSQL et pages web. Les contrôles PDF/QR auparavant ignorés ont été réactivés et passent sur Linux et Windows selon ce rapport.
 
-Le commit de `main` examiné lors de cette mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose également d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52273074286). Cela confirme le statut de la CI sur ce commit ; ce constat ne remplace pas une recette physique.
+Le commit de `main` examiné lors de la mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52273074286).
+
+La PR documentaire #5 a également sa propre vérification GitHub Actions terminée avec succès : run **52291547863**. Cette vérification confirme la réussite du workflow associé à la PR ; elle ne constitue pas une nouvelle exécution indépendante des 82 tests applicatifs.
 
 ## 3. Documentation de cadrage et de conception
 
 Les livrables documentaires de cette contribution sont présents dans `docs/` :
 - note de cadrage et cahier des charges ;
 - diagrammes de cas d'utilisation, classes, données, architecture hexagonale et séquences ;
-- maquettes fonctionnelles ;
+- description des maquettes fonctionnelles ;
 - suivi Kanban, fiches de comparaison et rapport de synthèse.
 
-Les diagrammes expriment le modèle fonctionnel et technique du projet. Ils doivent rester cohérents avec les classes et services effectivement présents dans le code. Les captures d'écran du dossier personnel ne sont pas assimilées à des captures natives de l'outil Trello.
+Les diagrammes expriment le modèle fonctionnel et technique du projet et doivent être relus avec le code. Les vues du tableau Kanban sont identifiées comme des reconstitutions à partir du journal, et non comme des captures natives de Trello.
 
 ## 4. Indicateurs Kanban
 
 Les événements Trello publiés dans `docs/kanban-preuves/` permettent de rapporter :
-- lead time moyen : **70,08 heures (2,92 jours) sur 12 cartes** ;
-- cycle time strict : **non calculable**, faute de passage « En cours » enregistré pour les 12 cartes terminées ;
+- lead time moyen : **70,08 heures (2,92 jours) sur 12 cartes terminées** ;
+- cycle time strict : **non calculable**, faute de passage « En cours » enregistré pour les cartes terminées ;
 - délai entre première phase active observée et « Terminé » : **62,36 heures (2,60 jours) sur 7 cartes**, indicateur de remplacement incluant attente et réouvertures.
 
-Le journal commence le 25 décembre et les 12 cartes ont été déplacées vers « Terminé » dans une seule mise à jour le 28 décembre. Les indicateurs décrivent donc le tableau et ne mesurent pas le temps de travail effectif. Les vues sont explicitement des reconstitutions, pas des captures natives.
+Le journal commence le 25 décembre et les 12 clôtures ont été enregistrées dans une seule mise à jour le 28 décembre. Ces indicateurs décrivent l'historique disponible du tableau ; ils ne mesurent pas le temps de travail effectif. Les vues sont des reconstitutions, pas des captures natives.
 
 ## 5. Tests et limites restantes
 
@@ -50,22 +51,20 @@ La réussite des tests automatisés et de la CI ne clôt pas les essais manuels 
 - recette utilisateur complète sur une machine physique neuve ;
 - essais macOS et montée en charge.
 
-Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md`.
-
-Les limites techniques déclarées dans le rapport qualité incluent les notifications simulées, l'absence de HTTPS intégré, les sessions conservées en mémoire et l'absence de vérification du numéro par SMS. Le projet est un prototype pédagogique, pas un service financier prêt pour la production.
+Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md` sur `main`. Les limites techniques signalées incluent les notifications simulées, l'absence de HTTPS intégré, les sessions conservées en mémoire et l'absence de vérification du numéro par SMS. Le projet reste un prototype pédagogique et ne doit pas être présenté comme un service financier prêt pour la production.
 
 ## 6. Comparaison avec les groupes 4 et 5
 
-Le dossier indique les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document source des groupes 4 et 5 n'a été fourni. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les conclusions comparatives restent à compléter avec des informations confirmées par les groupes concernés.
+Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les conclusions comparatives restent à compléter à partir de sources confirmées par les groupes concernés.
 
 ## 7. Validation de l'architecture et remise
 
-L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») reste explicitement au statut « à faire valider par l'encadrant » dans `docs/decisions.md`. Aucun nom d'encadrant ni établissement n'est renseigné dans les éléments remis. Aucune validation n'est présumée.
+L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») reste explicitement au statut « à faire valider par l'encadrant » dans `docs/decisions.md`. Aucun nom d'encadrant ni établissement n'est renseigné dans les éléments consultés. Aucune validation n'est présumée.
 
 La remise officielle au professeur et la recette manuelle finale ne sont pas réalisées par cette PR. Elles doivent être effectuées par l'équipe selon le processus pédagogique.
 
 ## 8. Conclusion
 
-Le dépôt contient désormais le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. La CI du commit examiné est réussie et le rapport qualité détaille les 82 tests passés.
+Le dépôt `main` contient le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. Le rapport qualité documente 82 tests réussis et la CI du commit de référence est réussie. La vérification automatisée de la PR #5 est également terminée avec succès.
 
-Les livrables documentaires de cette PR peuvent être relus par Yasser. Les points qui restent réellement dépendants d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+La PR #5 contient les livrables documentaires de cette contribution et reste ouverte en brouillon pour revue. Les points qui dépendent encore d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
