@@ -68,3 +68,6 @@ La remise officielle au professeur et la recette manuelle finale ne sont pas ré
 Le dépôt `main` contient le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. Le rapport qualité documente 82 tests réussis et la CI du commit de référence est réussie. La vérification automatisée de la PR #5 est également terminée avec succès.
 
 La PR #5 a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après une CI réussie sur Linux et Windows (run 52292514946). Les points qui dépendent encore d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+
+
+**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
