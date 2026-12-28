@@ -48,7 +48,7 @@ Ces responsabilités reprennent le dossier personnel de répartition ; elles ne 
 
 Le groupe a retenu un flux Kanban sans sprints, avec six colonnes : À faire, Analyse, En cours, Revue, Test et Terminé. Les limites annoncées sont de deux cartes en cours et deux cartes en revue. Une revue de flux de 15 minutes est prévue à chaque séance.
 
-Le dossier de répartition indique une remise cible au **10 janvier 2027 à 23 h 59**, avec une vérification interne prévue le 9 janvier. Les dates réelles de passage des cartes doivent être consignées au moment du déplacement, sans reconstitution a posteriori.
+La période déclarée du projet est du 19 au 28 décembre 2026, avec une clôture interne cible le 28 décembre. La remise initialement prévue au 10 janvier 2027 reste une référence distincte ; aucune remise officielle n'est attestée. Les dates réelles de passage des cartes doivent être consignées au moment du déplacement, sans reconstitution a posteriori.
 
 ## 6. Contraintes et risques
 
