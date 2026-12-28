@@ -1,29 +1,26 @@
-@startuml
-skinparam dpi 150
-skinparam monochrome true
-skinparam shadowing false
-autonumber "0 :"
-actor "Trésorier(ère)" as T
-participant ":Adaptateur entrant" as A
-participant ":ServiceCotisations" as S
-participant ":DepotOperations" as D
-participant ":ServiceRecus" as V
-participant ":ServiceNotifications" as N
-T -> A : encaisser(membre, période, mode)
-A -> S : enregistrer(tontine, auteur, membre, période, mode, référence)
-S -> D : deLaTontine(tontine)
+@startuml 3_sequence_cotisation
+!include st.iuml
+actor "Trésorier" as T
+participant "PagesWeb" as W
+participant "ServiceCotisations" as S
+participant "DepotOperations" as D
+participant "ServiceRecus" as R
+participant "ServiceNotifications" as N
+T -> W : membre, période, mode, référence
+W -> S : enregistrer(...)
+S -> D : lire les opérations
 D --> S : opérations
-alt déjà payé, période clôturée ou référence déjà prise
-  S --> A : règle refusée
-  A --> T : message d'erreur
-else saisie acceptée
-  S -> D : ajouter(COTISATION)
-  opt retard supérieur à 48 h
-    S -> D : ajouter(PENALITE)
-  end
-  S -> V : emettre(opération)
-  S -> N : ajouter confirmation
-  S --> A : opération
-  A --> T : cotisation enregistrée
+alt déjà payé, période clôturée ou référence réutilisée
+ S --> W : RegleViolee
+ W --> T : message d'erreur
+else demande valide
+ S -> D : ajouter COTISATION
+ opt retard > 48 h
+  S -> D : ajouter PENALITE (10 %)
+ end
+ S -> R : emettre(operation)
+ S -> N : mettre en file la confirmation
+ S --> W : Operation
+ W --> T : cotisation enregistrée
 end
 @enduml
