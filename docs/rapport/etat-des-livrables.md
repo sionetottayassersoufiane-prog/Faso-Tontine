@@ -21,7 +21,7 @@ Les contributions applicatives déjà intégrées sur `main` sont conservées. L
 
 Le rapport qualité de Cédric, publié dans `docs/qualite/rapport-cedric.md`, documente **82 tests réussis, 0 ignoré, 0 échec et 0 erreur**. Il détaille les suites métier, notifications, USSD, reçus/QR, architecture, scénario PostgreSQL et pages web. Les contrôles PDF/QR auparavant ignorés ont été réactivés et passent sur Linux et Windows selon ce rapport.
 
-Le commit de `main` examiné lors de la mise à jour (`f94149ec0ed9f97535421cd0d38765aa501ea22e`) dispose d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52273074286).
+Le commit de `main` examiné lors de la mise à jour (`5d8f9d402b45dcc908a9cb6befd20c333e8d5f37`) dispose d'une exécution GitHub Actions terminée avec la conclusion `success` (run 52386852908).
 
 La PR documentaire #5 a également sa propre vérification GitHub Actions terminée avec succès : run **52291547863**. Cette vérification confirme la réussite du workflow associé à la PR ; elle ne constitue pas une nouvelle exécution indépendante des 82 tests applicatifs.
 
@@ -55,11 +55,11 @@ Le registre détaillé est dans `docs/qualite/anomalies-et-limites.md` sur `main
 
 ## 6. Comparaison avec les groupes 4 et 5
 
-Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté sur décision du groupe ; aucune dispense de l'encadrant n'est attestée.
+Le dossier de cadrage décrit les thèmes et grandes approches à comparer, mais aucun compte rendu d'échange ni document technique produit par les groupes 4 et 5 n'a été fourni pour cette revue. Les fiches préparatoires sont publiées dans `docs/comparaison-groupes.md`. Les comparaisons sont mises de côté par décision du groupe ; elles ne sont pas considérées comme réalisées.
 
 ## 7. Validation de l'architecture et remise
 
-L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») reste explicitement au statut « à faire valider par l'encadrant » dans `docs/decisions.md`. Aucun nom d'encadrant ni établissement n'est renseigné dans les éléments consultés. Aucune validation n'est présumée.
+L'ADR-001 (« Java au lieu de Python, Flask et SQLAlchemy ») est confirmée par le chef de projet : l'enseignant a autorisé Java. La pièce écrite n'est pas jointe au dépôt. Le nom de l'encadrant n'est pas renseigné dans les éléments consultés.
 
 La remise officielle au professeur et la recette manuelle finale ne sont pas réalisées par cette PR. Elles doivent être effectuées par l'équipe selon le processus pédagogique.
 
@@ -67,7 +67,7 @@ La remise officielle au professeur et la recette manuelle finale ne sont pas ré
 
 Le dépôt `main` contient le code applicatif, les tests automatisés, la documentation technique et les éléments de suivi. Le rapport qualité documente 82 tests réussis et la CI du commit de référence est réussie. La vérification automatisée de la PR #5 est également terminée avec succès.
 
-La PR #5 a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après une CI réussie sur Linux et Windows (run 52292514946). Les points qui dépendent encore d'informations ou d'actions externes sont : l'échange factuel avec G4 et G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+La PR #5 a été fusionnée sur main le 28 décembre, commit b4e3ca15c7f683c0b71c0e9b85e05cdc1ca3cd7d, après une CI réussie sur Linux et Windows (run 52292514946). Les points qui dépendent encore d'informations ou d'actions externes sont : les essais physiques et la remise officielle. Les comparaisons G4/G5 sont mises de côté par décision du groupe ; l'accord Java est confirmé par le chef de projet.
 
 
-**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
+**Actualisation du 28 décembre 2026 :** l'autorisation de Java est confirmée par le chef de projet. La pièce écrite n'a pas été fournie au dépôt.
