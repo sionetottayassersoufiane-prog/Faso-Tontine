@@ -1,0 +1,85 @@
+@startuml 2_classes
+!include st.iuml
+left to right direction
+hide empty methods
+class Tontine {
+id : long
+nom : String
+montant : long
+periodicite : Periodicite
+maxMembres : int
+dateDebut : LocalDate
+}
+class Membre {
+id : long
+nom : String
+telephone : String
+role : Role
+actif : boolean
+canal : String
+email : String
+sexe : Sexe
+}
+class Compte {
+telephone : String
+empreintePin : String
+echecs : int
+bloqueJusqua : LocalDateTime
+}
+class Operation {
+id : long
+periode : int
+type : TypeOperation
+montant : long
+date : LocalDateTime
+motif : String
+reference : String
+}
+class Tour {
+periode : int
+}
+class TraceOrdre {
+date : LocalDateTime
+description : String
+}
+class Message {
+cle : String
+type : TypeMessage
+texte : String
+statut : StatutMessage
+tentatives : int
+canalUtilise : String
+}
+class Recu {
+nature : TypeOperation
+montant : long
+penaliteDue : long
+code : String
+jeton : String
+emission : LocalDateTime
+}
+enum Role {
+PRESIDENTE
+TRESORIER
+MEMBRE
+}
+enum TypeOperation {
+COTISATION
+PENALITE
+REGLEMENT_PENALITE
+VERSEMENT
+CORRECTION
+}
+Tontine "1" *-- "*" Membre
+Tontine "1" *-- "*" Tour
+Tontine "1" *-- "*" TraceOrdre
+Tontine "1" *-- "*" Operation
+Compte "1" -- "*" Membre : telephone
+Tour "*" --> "1" Membre : bénéficiaire
+Operation "*" --> "1" Membre : concerne / auteur
+Operation "0..1" --> "0..1" Operation : corrige
+Membre "1" -- "*" Message
+Recu "0..1" --> "1" Operation
+Membre ..> Role
+Operation ..> TypeOperation
+@enduml
