@@ -81,3 +81,6 @@ Ces limites doivent être prises en compte avant tout déploiement réel.
 Le dépôt contient l'application, les tests automatisés, le guide d'installation, le rapport qualité, les décisions d'architecture et les livrables documentaires de cadrage et de conception. La CI du commit de référence est réussie et les 82 tests rapportés par le responsable qualité sont passés. La vérification automatique de la PR #5 est également réussie.
 
 La documentation est consolidée pour revue. Les points qui nécessitent encore des preuves ou actions externes concernent l'échange et la comparaison factuelle avec G4/G5, la validation de l'ADR-001 par l'encadrant, les essais physiques et la remise officielle.
+
+
+**Actualisation du 28 décembre 2026 :** le chef de projet confirme avoir obtenu l'autorisation de l'enseignant concernant Java (ADR-001). Une preuve écrite n'a pas été jointe ; les réserves précédentes relatives à l'accord sont donc levées sur déclaration du chef de projet, sous réserve de conservation de la preuve.
