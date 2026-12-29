@@ -2,6 +2,18 @@
 
 Application de gestion des tontines — projet de groupe 3.
 
+## Livrables du groupe 3
+
+- [Rapport du groupe 3 (PDF)](docs/livrables/Rapport_FasoTontine_G3.pdf)
+- [Soutenance (PowerPoint)](docs/livrables/Soutenance_FasoTontine_G3.pptx)
+- [Soutenance (PDF)](docs/livrables/Soutenance_FasoTontine_G3.pdf)
+- [Rapport de tests (PDF)](docs/livrables/Rapport_de_tests_G3.pdf)
+- [Guide d’installation (PDF)](docs/livrables/Guide_installation_G3.pdf)
+- [Note de cadrage (PDF)](docs/livrables/Note_de_cadrage_G3.pdf)
+- [Annexe Kanban · reconstitutions (PDF)](docs/livrables/Annexe_Kanban_reconstitutions.pdf)
+
+[Sources LaTeX](docs/livrables/sources) · [Diagrammes et illustrations](docs/livrables/sources/images) · [Vues Kanban reconstituées](docs/kanban-preuves/vues)
+
 ## Prérequis
 
 - JDK 17 ou plus ;
@@ -53,4 +65,4 @@ Période déclarée : 19–28 décembre 2026. Les PR 1, 2, 3 et 5 sont fusionné
 - [Calcul des délais](docs/kanban.md)
 - [Bilan de clôture technique](docs/rapport/bilan-cloture.md)
 
-Le rapport qualité documente 82 tests réussis. La CI du commit documentaire contrôlé `938c7db63c42c4fc82662a17e46bda183d970dd2` est réussie ([run 52399184197 — n° 139](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52399184197)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. L'autorisation de Java est confirmée par le chef de projet (pièce écrite non jointe). Les comparaisons G4/G5 sont mises de côté par décision du groupe. La recette physique et la remise officielle restent à effectuer. Les fichiers PDF, le PowerPoint et les images de rendu du paquet de clôture ne sont pas encore tous publiés comme binaires dans ce dépôt.
+Le rapport qualité documente 82 tests réussis. La CI du commit documentaire contrôlé `938c7db63c42c4fc82662a17e46bda183d970dd2` est réussie ([run 52399184197 — n° 139](https://github.com/sionetottayassersoufiane-prog/Faso-Tontine/actions/runs/52399184197)). Le logiciel est un prototype pédagogique : paiements et notifications simulés. L'autorisation de Java est confirmée par le chef de projet (pièce écrite non jointe). Les comparaisons G4/G5 sont mises de côté par décision du groupe. La recette physique et la remise officielle restent à effectuer.

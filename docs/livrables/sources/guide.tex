@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\input{preambule}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\small,backgroundcolor=\color{fond},frame=single,framerule=0pt,columns=fullflexible,breaklines=true}
+\begin{document}
+\begin{center}\small Code source : \href{https://github.com/sionetottayassersoufiane-prog/Faso-Tontine}{github.com/sionetottayassersoufiane-prog/Faso-Tontine}\\ Tableau Trello : \href{https://trello.com/b/jbwMaKao/faso-tontine}{trello.com/b/jbwMaKao/faso-tontine}\end{center}
+\begin{center}{\LARGE\bfseries\color{ciel} FasoTontine — Guide d'installation}\end{center}
+\section{Prérequis}
+JDK 17 ou plus, Maven 3.8 ou plus, PostgreSQL 14 ou plus (ou Docker), internet au premier lancement.
+\section{Créer la base}
+Avec Docker :
+\begin{lstlisting}
+docker compose up -d
+docker compose exec base createdb -U fasotontine fasotontine_test
+\end{lstlisting}
+Sans Docker, dans psql en administrateur :
+\begin{lstlisting}
+CREATE ROLE fasotontine LOGIN PASSWORD 'fasotontine';
+CREATE DATABASE fasotontine OWNER fasotontine;
+CREATE DATABASE fasotontine_test OWNER fasotontine;
+\end{lstlisting}
+\section{Lancer}
+Dans le dossier du projet : \texttt{lancer.bat} sous Windows, \texttt{./lancer.sh} sous Linux ou macOS. Puis ouvrir \url{http://localhost:7070}.
+\section{Premiers pas}
+Onglet « Première connexion » : saisir son numéro (8 chiffres) et choisir un code PIN, puis créer la tontine en indiquant son nom et son sexe. Inscrire ensuite les membres ; le PIN initial est facultatif, sans lui le membre le choisit à sa première connexion.
+
+La page \texttt{/ussd} simule le téléphone à touches. Les reçus sont dans « Mes reçus » ; la présidence les contrôle dans « Vérifier un paiement ».
+\section{Tester}
+\texttt{test.bat} ou \texttt{./test.sh}. Les tables de \texttt{fasotontine\_test} sont effacées à chaque lancement.
+\section{En cas de problème}
+\begin{itemize}
+\item Connexion à la base refusée : vérifier que PostgreSQL tourne sur le port 5432.
+\item Port 7070 occupé : définir la variable \texttt{PORT}.
+\item Autres réglages : voir le \texttt{README.md}.
+\end{itemize}
+\end{document}

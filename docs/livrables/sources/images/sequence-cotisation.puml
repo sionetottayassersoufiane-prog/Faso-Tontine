@@ -1,0 +1,48 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam interfaceBackgroundColor white
+skinparam roundcorner 0
+hide circle
+hide empty members
+autonumber "0 :"
+actor "Trésorier(ère)" as T
+participant ":PagesWeb" as A
+participant ":ServiceCotisations" as S
+participant ":DepotOperations" as D
+participant ":ServiceRecus" as V
+participant ":DepotMessages" as N
+T -> A : encaisser(membre, période, mode)
+activate A
+A -> S : enregistrer(tontine, auteur, membre, période, mode, référence)
+activate S
+S -> D : deLaTontine(tontine)
+D --> S : opérations
+alt déjà payé, tour clôturé ou référence déjà prise
+  S --> A : RegleViolee
+  A --> T : message d'erreur
+else saisie acceptée
+  S -> D : ajouter(COTISATION)
+  opt plus de 48 h après l'échéance
+    S -> D : ajouter(PENALITE)
+  end
+  S -> V : emettre(opération)
+  S -> N : ajouterSiAbsent(confirmation)
+  S --> A : opération
+  A --> T : « Cotisation enregistrée »
+end
+deactivate S
+deactivate A
+@enduml

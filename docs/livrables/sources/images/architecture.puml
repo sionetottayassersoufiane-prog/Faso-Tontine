@@ -1,0 +1,52 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam interfaceBackgroundColor white
+skinparam roundcorner 0
+hide circle
+hide empty members
+skinparam componentStyle uml2
+skinparam nodesep 40
+skinparam ranksep 55
+package "Adaptateurs entrants" {
+  [Pages web] as W
+  [API REST] as R
+  [Menu USSD] as U
+}
+package "Domaine (cœur)" {
+  [Cas d'utilisation] as S
+  [Entités et règles] as E
+  rectangle "«interface»\nDépôts" as P1
+  rectangle "«interface»\nNotificateur" as P2
+  rectangle "«interface»\nServices techniques" as P3
+}
+package "Adaptateurs sortants" {
+  [PostgreSQL] as J
+  [SMS, WhatsApp,\ne-mail] as N
+  [Horloge, paiement,\nPIN, tirage] as T
+  [Reçu PDF\net QR code] as V
+}
+W --> S
+R --> S
+U --> S
+S -> E
+S --> P1
+S --> P2
+S --> P3
+P1 <|.. J
+P2 <|.. N
+P3 <|.. T
+P3 <|.. V
+@enduml

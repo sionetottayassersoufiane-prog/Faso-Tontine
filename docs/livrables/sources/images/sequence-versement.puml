@@ -1,0 +1,45 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam interfaceBackgroundColor white
+skinparam roundcorner 0
+hide circle
+hide empty members
+autonumber "0 :"
+actor "Président(e)" as T
+participant ":PagesWeb" as A
+participant ":ServiceTours" as S
+participant ":DepotOperations" as D
+participant ":ServiceNotifications" as N
+T -> A : verser(période)
+activate A
+A -> S : verser(tontine, auteur, période)
+activate S
+S -> D : deLaTontine(tontine)
+D --> S : opérations
+alt cotisation manquante ou cagnotte déjà versée
+  S --> A : RegleViolee
+  A --> T : versement bloqué
+else toutes les cotisations sont réglées
+  S -> D : ajouter(VERSEMENT)
+  S -> N : annoncerBeneficiaire(tontine, période, membre)
+  activate N
+  deactivate N
+  S --> A : versement
+  A --> T : « Cagnotte versée »
+end
+deactivate S
+deactivate A
+@enduml

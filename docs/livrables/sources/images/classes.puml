@@ -1,0 +1,117 @@
+@startuml
+skinparam dpi 150
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor white
+skinparam classAttributeIconSize 0
+skinparam classBackgroundColor white
+skinparam usecaseBackgroundColor white
+skinparam actorBackgroundColor white
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceGroupBackgroundColor white
+skinparam componentBackgroundColor white
+skinparam packageBackgroundColor white
+skinparam interfaceBackgroundColor white
+skinparam roundcorner 0
+hide circle
+hide empty members
+skinparam nodesep 70
+skinparam ranksep 70
+class Tontine {
+  -id : long
+  -nom : String
+  -montant : long
+  -periodicite : Periodicite
+  -maxMembres : int
+  -dateDebut : LocalDate
+  --
+  +echeance(periode) : LocalDateTime
+  +limiteSansPenalite(periode) : LocalDateTime
+  +penalite() : long
+}
+class Membre {
+  -id : long
+  -nom : String
+  -telephone : String
+  -role : Role
+  -actif : boolean
+  -sexe : Sexe
+  -canal : String
+  -email : String
+  --
+  +desactive() : Membre
+  +masque() : Membre
+}
+class Compte {
+  -telephone : String
+  -empreintePin : String
+  -echecs : int
+  -bloqueJusqua : LocalDateTime
+}
+class Operation {
+  -id : long
+  -periode : int
+  -type : TypeOperation
+  -montant : long
+  -date : LocalDateTime
+  -motif : String
+  -reference : String
+}
+class Tour {
+  -periode : int
+}
+class Message {
+  -cle : String
+  -type : TypeMessage
+  -texte : String
+  -statut : StatutMessage
+  -tentatives : int
+  --
+  +apresEssai(statut, canal) : Message
+}
+class TraceOrdre {
+  -date : LocalDateTime
+  -description : String
+}
+class Recu {
+  -id : long
+  -nature : TypeOperation
+  -montant : long
+  -code : String
+  -jeton : String
+  -emission : LocalDateTime
+  --
+  +numero() : String
+  +contenuQr() : String
+}
+class Sexe <<enumeration>> {
+  HOMME
+  FEMME
+}
+class Role <<enumeration>> {
+  PRESIDENTE
+  TRESORIER
+  MEMBRE
+}
+class TypeOperation <<enumeration>> {
+  COTISATION
+  PENALITE
+  REGLEMENT_PENALITE
+  VERSEMENT
+  CORRECTION
+}
+Tontine "1" *-- "1..*" Membre
+Tontine "1" *-- "0..*" Tour
+Tontine "1" *-- "0..*" TraceOrdre
+Compte "1" - "0..*" Membre
+Membre "1" -- "0..*" Operation : concerne
+Membre "1" -- "0..*" Message : reçoit
+Membre "1" -- "0..1" Tour : bénéficie
+Operation "0..1" -- "0..1" Operation : corrige
+Operation "1" -- "0..1" Recu : prouve
+Membre ..> Role
+Membre ..> Sexe
+Operation ..> TypeOperation
+@enduml

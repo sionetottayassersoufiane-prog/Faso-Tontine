@@ -1,0 +1,22 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{graphicx,xcolor,tabularx,booktabs,array,float,enumitem,fancyhdr,tikz,hyperref}
+\definecolor{ciel}{HTML}{0284C7}
+\definecolor{nuit}{HTML}{075985}
+\definecolor{teinte}{HTML}{E0F2FE}
+\definecolor{accent}{HTML}{7DD3FC}
+\definecolor{fond}{HTML}{F0F9FF}
+\usepackage{sectsty}
+\allsectionsfont{\color{nuit}\sffamily}
+\hypersetup{colorlinks,linkcolor=ciel,urlcolor=ciel}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{colortbl}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{explication}{enhanced,breakable,colback=fond,colframe=fond,boxrule=0pt,arc=3pt,borderline west={3pt}{0pt}{ciel},left=10pt,right=8pt,top=6pt,bottom=6pt,before upper={\textbf{\color{nuit}\sffamily Explication.}\ }}

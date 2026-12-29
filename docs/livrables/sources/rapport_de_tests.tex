@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\input{preambule}
+\input{equipe}
+\begin{document}
+\begin{center}{\LARGE\bfseries\color{ciel} FasoTontine — Rapport de tests}\par\vspace{2mm}
+Groupe 3 : \membreUn, \membreDeux, \membreTrois, \membreQuatre\end{center}
+\begin{center}\small Code source : \depot\\ Tableau Trello : \trello\end{center}
+
+\section{Objet et environnement}
+Vérifier les règles RG01 à RG11, les deux fonctionnalités confiées au groupe (F6 et F10) et les droits par rôle. Outils : JUnit~5, adaptateurs en mémoire pour le cœur, PostgreSQL~16 pour le scénario et les pages web, JDK~21 avec une cible Java~17.
+
+\section{Résultats}
+Le cœur est testé avec des adaptateurs en mémoire, sans base ni serveur ; le scénario et les pages web utilisent PostgreSQL. Exécution GitHub Actions n° 51852114832 (26/12/2026), réussie sous Linux et Windows, sans test ignoré :
+
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+\rowcolor{teinte}
+\textbf{Suite} & \textbf{Tests} & \textbf{Réussis}\\
+\midrule
+Règles de gestion RG01 à RG11 et cas associés & 23 & 23\\
+Tests complémentaires RG01 & 3 & 3\\
+Notifications (F6) & 7 & 7\\
+Menu USSD (F10) & 6 & 6\\
+Reçus et QR code (FasoVerify) & 9 & 9\\
+Architecture et cloisonnement & 3 & 3\\
+Scénario Song-Taaba de bout en bout & 1 & 1\\
+Pages web : connexion, jeton, rôles, échappement, reçu & 5 & 5\\
+Authentification, autorisations, sécurité HTML, service de notifications & 25 & 25\\
+\midrule
+\textbf{Total} & \textbf{82} & \textbf{82}\\
+\bottomrule
+\end{tabularx}
+
+\section{Scénario Song-Taaba}
+12 membres inscrits et 13\textsuperscript{e} refusé ; tirage ; période 1 payée et 60\,000~FCFA versés ; Salif paie 3 jours après et doit 500~FCFA ; versement de la période 3 bloqué ; doublon refusé et correction inverse ; versement tenté par un membre refusé.
+
+\section{Anomalies et limites connues}
+\begin{itemize}
+\item Un membre de plusieurs tontines a un écran USSD de plus (le choix de la tontine).
+\item Sessions en mémoire ; pas de HTTPS intégré ; pas de réserve de connexions.
+\item Aucune vérification du numéro par SMS à la création d'un compte, les envois étant simulés.
+\item Sans PIN initial, une personne connaissant le numéro pourrait créer le compte avant son titulaire.
+\item Non testé : macOS, montée en charge, lecture d'un QR code photographié par un vrai téléphone, recette complète sur une machine physique neuve.
+\end{itemize}
+
+
+\section{Couverture des règles}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\rowcolor{teinte}
+\textbf{Règle} & \textbf{Ce que le test vérifie}\\
+\midrule
+RG01 & 8 chiffres exactement, et un numéro masqué ne contourne pas la règle.\\
+RG02 & Numéro unique dans une tontine, partagé entre tontines.\\
+RG03 & Cotisation strictement positive.\\
+RG04 & 13\textsuperscript{e} inscription refusée ; plus d'inscription après le début.\\
+RG05 & Une seule cotisation par période.\\
+RG06 & Pas de pénalité à 48~h pile ; 500~FCFA après 3 jours.\\
+RG07 & Chaque membre bénéficie exactement une fois.\\
+RG08 & Cagnotte de 60\,000~FCFA ; versement bloqué si un membre n'a pas payé.\\
+RG09 & Un membre ne valide pas de versement ; ordre réservé à la présidente, avant le cycle.\\
+RG10 & Correction par opération inverse signée ; la pénalité annulée annule son règlement.\\
+RG11 & Trois codes faux bloquent 15 minutes.\\
+\bottomrule
+\end{tabularx}
+
+\section{Recette manuelle}
+Créer un compte par « Première connexion », puis une tontine.
+\begin{enumerate}
+\item Membres : inscrire des membres jusqu'au nombre maximal ; l'inscription suivante est refusée.
+\item Calendrier : tirer l'ordre au sort.
+\item Cotisations : encaisser une partie des cotisations, ouvrir un reçu et télécharger le PDF.
+\item Relancer les membres qui n'ont pas payé ; une seconde relance le même jour n'ajoute rien.
+\item Calendrier : tenter le versement ; il est bloqué tant qu'il manque une cotisation.
+\item Vérifier un paiement : saisir le code du reçu, puis un code inventé.
+\item Opérations : corriger une cotisation ; le même code répond désormais « Annulé / corrigé ».
+\item Menu USSD : composer \texttt{*144*88\#}, puis essayer « Mon dernier reçu » et, pour la présidence, « Vérifier un reçu ».
+\item Se connecter en simple membre : les actions du bureau n'apparaissent pas.
+\end{enumerate}
+La pénalité de retard dépend de la date : elle est contrôlée par les tests automatiques avec une heure fixée.
+\section{Conclusion}
+Les 82 tests automatiques passent et couvrent les règles RG01 à RG11, les notifications, le menu USSD, les reçus vérifiables, les pages web et les dépendances du cœur. La recette manuelle complète ces contrôles sur une base neuve. Restent à vérifier la montée en charge, macOS et la lecture d'un QR code photographié par un vrai téléphone ; les limites de sécurité listées plus haut sont à traiter avant un usage réel.
+\end{document}

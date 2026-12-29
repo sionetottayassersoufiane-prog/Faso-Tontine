@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\input{preambule}
+\input{equipe}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small FasoTontine — Groupe 3}
+\rhead{\small Architecture hexagonale, Kanban}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\diag}[3]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{images/#1}\caption{#3}\end{figure}}
+\newcommand{\ecran}[2]{\begin{minipage}[t]{0.3\linewidth}\centering\includegraphics[width=0.85\linewidth]{images/#1}\\\small #2\end{minipage}}
+\newcommand{\zone}[2]{\IfFileExists{#1}{\includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{#1}}{\fbox{\begin{minipage}[c][2.6cm][c]{0.96\linewidth}\centering\color{gray}#2\end{minipage}}}}
+\begin{document}
+\input{page_de_garde}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\bigskip
+
+\section{Cadrage}
+\subsection{Analyse du besoin}
+La tontine Song-Taaba, présidée par Mme Awa Ouédraogo, réunit 12 membres qui versent 5\,000~FCFA chaque samedi. L'un d'eux reçoit les 60\,000~FCFA à tour de rôle, sur un cycle de 12 semaines. Le suivi sur cahier entraîne des litiges sur les paiements, des retards mal suivis, un ordre des bénéficiaires modifié sans trace et du liquide à transporter. Le réseau est intermittent et une partie des membres n'a qu'un téléphone basique.
+
+Le besoin de fond est la confiance entre les membres. Il guide trois principes : rien ne s'efface, chaque écriture est signée, chacun voit où il en est.
+
+\subsection{Périmètre}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+\rowcolor{teinte}
+\textbf{Inclus} & \textbf{Exclu}\\
+\midrule
+F1 tontines et membres ; F2 cotisations et pénalités ; F3 calendrier et versements ; F4 authentification et rôles ; F6 notifications multicanal ; F10 accès USSD simulé &
+Transactions et SMS réels (interdits) ; application native ; F5, F7, F8, F9, F11, F12 (confiées à d'autres groupes) ; traduction en langues nationales\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Rôles}
+\begin{tabularx}{\linewidth}{>{\raggedright}p{4.2cm}>{\raggedright}p{3.4cm}Y}
+\toprule
+\rowcolor{teinte}
+\textbf{Membre} & \textbf{Rôle} & \textbf{Responsabilité et part de code}\\
+\midrule
+\membreTrois & Chef de projet (responsable méthode), rédactrice, secrétaire & Tableau Kanban, comptes rendus, rapports ; outil de mesure du flux\\
+\membreUn & Architecte, développeur & Frontière du cœur et revues de code ; domaine, F2, F3, persistance\\
+\membreDeux & Développeur & Web, API REST, F4, F6, F10, scripts de lancement\\
+\membreQuatre & Testeur (responsable qualité) & Plan de tests, code et jeu de données des tests, rapport de tests, recette sur machine neuve\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Planning selon le flux Kanban}
+Le Kanban n'a pas de sprint. La colonne « À faire » est ordonnée ainsi : cadrage, modèle du domaine et ports, F1, F4, F2, F3, F6, F10, scénario de bout en bout, documentation. Les jalons communs bornent le travail : cadrage 6~h, conception 8~h, développement 14~h (socle à mi-parcours), tests 4~h, documentation 4~h. Remise le 10/01/2027 à 23~h~59.
+
+\subsection{Risques}
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+\rowcolor{teinte}
+\textbf{Risque} & \textbf{Parade}\\
+\midrule
+Écart de langage : Java au lieu de Python & Java autorisé par l'encadrant ; écart écrit dans l'ADR-001\\
+Deux saisies simultanées de la même cotisation & Verrou sur la tontine pendant chaque écriture\\
+Cœur dépendant de la technique & Module séparé et test d'architecture\\
+Contribution inégale au code & Une carte par personne, relecture croisée\\
+Installation qui échoue & Guide suivi sur une machine neuve avant la remise\\
+\bottomrule
+\end{tabularx}
+
+\section{Règles de gestion}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\rowcolor{teinte}
+\textbf{Id} & \textbf{Règle reformulée}\\
+\midrule
+RG01 & Un numéro de téléphone a exactement 8 chiffres.\\
+RG02 & Un numéro n'apparaît qu'une fois par tontine ; une personne peut appartenir à plusieurs tontines.\\
+RG03 & La cotisation est un entier strictement positif en FCFA.\\
+RG04 & Pas d'inscription si la tontine est complète ou si le cycle a commencé.\\
+RG05 & Une seule cotisation par membre et par période.\\
+RG06 & Au-delà de 48~h après l'échéance, pénalité de 10~\% (500~FCFA pour Song-Taaba).\\
+RG07 & Chaque membre est bénéficiaire exactement une fois par cycle.\\
+RG08 & Cagnotte = montant $\times$ membres actifs, versée seulement si toutes les cotisations sont réglées.\\
+RG09 & Seuls la présidente et le trésorier valident un versement ; seule la présidente modifie l'ordre, avant le cycle.\\
+RG10 & Aucune opération n'est supprimée : une erreur se corrige par une opération inverse signée et datée.\\
+RG11 & Après 3 codes PIN erronés, compte bloqué 15 minutes.\\
+\bottomrule
+\end{tabularx}
+
+Interprétations retenues : le cycle commence à la date de début ou à la première opération ; l'échéance est à 12~h ; la pénalité reste une dette distincte de la cagnotte et ne bloque pas le versement ; une référence Mobile Money saisie ne sert qu'une fois par tontine ; une période versée n'accepte plus de cotisation.
+
+\newpage
+\section{Conception}
+\subsection{Diagramme de cas d'utilisation}
+\diag{cas-utilisation}{12cm}{Cas d'utilisation}
+\begin{explication}
+Trois rôles utilisent l'application. Le membre consulte sa situation, choisit comment il veut être prévenu et peut payer depuis un téléphone simple grâce au menu USSD. Le trésorier peut faire tout ce que fait un membre ; en plus il encaisse, relance les retardataires, verse la cagnotte et corrige une erreur. La présidence reprend les droits du trésorier, gère la tontine, les membres et l'ordre des tours, et vérifie les reçus. L'intitulé des rôles suit le sexe choisi pour chaque personne. Les relations « include » montrent ce qui est obligatoire : on ne fait rien de sensible sans s'être connecté, et une cotisation ou un versement prévient toujours les membres. La pénalité est en « extend » : elle n'apparaît que si le paiement est en retard. L'opérateur Mobile Money et la passerelle de messages sont simulés, aucun franc ni aucun SMS réel ne part.
+\end{explication}
+
+\subsection{Diagramme de classes}
+\diag{classes}{12.5cm}{Classes du domaine}
+\begin{explication}
+La tontine est au centre : elle possède ses membres, ses tours et l'historique des changements d'ordre. Elle sait calculer elle-même une échéance et le montant d'une pénalité. Le compte est séparé du membre parce qu'une même personne peut appartenir à plusieurs tontines avec un seul numéro et un seul code PIN. Tout mouvement d'argent est une \texttt{Operation} : cotisation, pénalité, règlement, versement ou correction (ADR-007). On n'efface jamais une opération ; la correction est une nouvelle opération qui pointe vers celle qu'elle annule. Le tour relie une période à son bénéficiaire, et chaque message garde son statut et le nombre d'essais.
+\end{explication}
+
+\subsection{Diagramme de séquence : cotisation}
+\diag{sequence-cotisation}{8cm}{Enregistrement d'une cotisation}
+\begin{explication}
+Le trésorier choisit le membre, la période et le mode de paiement. La page web ne décide rien : elle transmet la demande au service des cotisations, qui relit les opérations déjà enregistrées. Si le membre a déjà payé, si la période est clôturée ou si la référence a déjà servi, la demande est refusée avec un message clair. Sinon la cotisation est écrite ; au-delà de 48~heures de retard une pénalité de 10~\% est ajoutée ; un reçu est émis dans la même transaction et une confirmation est mise dans la file des messages.
+\end{explication}
+
+\subsection{Diagramme de séquence : versement}
+\diag{sequence-versement}{7.4cm}{Versement de la cagnotte}
+\begin{explication}
+Le versement est l'action la plus sensible, puisqu'on remet 60\,000~FCFA à une personne. Seuls la présidence et le trésorier peuvent le valider. Le service vérifie que la période a un bénéficiaire, qu'elle n'a pas déjà été versée et que tous les membres actifs ont cotisé. S'il manque une seule cotisation, tout est bloqué. Si tout est en ordre, le versement est écrit et chaque membre actif apprend qui a reçu la cagnotte.
+\end{explication}
+
+\subsection{Modèle de données}
+\diag{donnees}{10cm}{Schéma relationnel PostgreSQL}
+\begin{explication}
+Le schéma reprend les classes du domaine, une table par notion. La table \texttt{comptes} porte le code PIN haché et le blocage après trois erreurs. La table \texttt{membres} fait le lien entre un numéro et une tontine, avec le rôle et le canal préféré. La table \texttt{operations} est le livre de caisse : un déclencheur y refuse toute modification ou suppression, comme dans \texttt{traces\_ordre}, et un index unique interdit de corriger deux fois la même ligne. Les tables \texttt{recus} et \texttt{verifications\_recus}, elles aussi en ajout seul, gardent les reçus émis et la trace de chaque vérification. La clé des \texttt{tours} (tontine et période) garantit un seul bénéficiaire par période.
+\end{explication}
+
+\newpage
+\subsection{Maquettes}
+\newcommand{\cadre}[2]{\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize]
+\draw[rounded corners=6pt,thick] (0,0) rectangle (4.4,6.6);
+\draw[thick] (0.15,5.9) rectangle (4.25,6.45);
+\node at (2.2,6.17) {#1};
+#2
+\end{tikzpicture}}
+\newcommand{\bloc}[3]{\draw[rounded corners=2pt,fill=white] (0.25,#1) rectangle (4.15,#1+0.6); \node[anchor=west] at (0.35,#1+0.3) {#2}; \node[anchor=east] at (4.05,#1+0.3) {#3};}
+\begin{figure}[H]\centering
+\cadre{Cotisations}{\bloc{5.0}{Période 2}{Afficher} \bloc{4.2}{Collecté}{Attendu} \bloc{3.2}{Awa}{Payé} \bloc{2.4}{Salif}{En retard} \bloc{1.6}{Mode, référence}{} \bloc{0.6}{}{Encaisser}}
+\hfill
+\cadre{Calendrier}{\bloc{5.0}{1 — Bénéficiaire}{Versé} \bloc{4.2}{2 — Bénéficiaire}{Verser} \bloc{3.4}{3 — Bénéficiaire}{Verser} \bloc{2.2}{Historique de l'ordre}{} \bloc{1.0}{}{Tirer au sort}}
+\hfill
+\cadre{Menu USSD}{\bloc{5.0}{Song-Taaba}{} \bloc{4.2}{1. Mon solde}{} \bloc{3.4}{2. Prochaine échéance}{} \bloc{2.6}{3. Prochain bénéficiaire}{} \bloc{1.8}{4. Payer 5. Reçu 6. Vérifier}{} \bloc{0.6}{Saisie :}{Envoyer}}
+\caption{Maquettes des trois écrans principaux}
+\end{figure}
+\begin{explication}
+Les maquettes ont été pensées pour un petit écran. L'écran des cotisations met en premier le total collecté et le statut de chacun, puis le formulaire d'encaissement. Le calendrier montre qui reçoit à chaque période et ce qui est déjà versé. Le menu USSD se limite à des choix numérotés, lisibles sur un téléphone à touches : cinq pour un membre, six pour la présidence.
+\end{explication}
+
+\newpage
+\section{Architecture hexagonale}
+\subsection{Ports et adaptateurs}
+\diag{architecture}{11cm}{Schéma des ports et adaptateurs}
+\begin{explication}
+Au milieu se trouve le cœur, écrit en Java pur, qui contient toutes les règles de la tontine. Il ne connaît ni le web ni la base de données. Quand il a besoin de quelque chose (lire une cotisation, envoyer un message, connaître l'heure), il le demande à travers une interface appelée port. En haut, les adaptateurs entrants (pages web, API REST, menu USSD) appellent les mêmes cas d'utilisation : le menu USSD ne contient aucune règle. En bas, les adaptateurs sortants réalisent les ports. On peut donc remplacer PostgreSQL par des listes en mémoire pour les tests, ou ajouter un canal de message, sans toucher au cœur.
+\end{explication}
+
+\begin{tabularx}{\linewidth}{YYY}
+\toprule
+\rowcolor{teinte}
+\textbf{Port} & \textbf{Adaptateur réel} & \textbf{Adaptateur de test}\\
+\midrule
+DepotTontines, DepotMembres, DepotComptes, DepotOperations, DepotTours, DepotMessages, DepotRecus, JournalOrdre & JDBC PostgreSQL & Listes en mémoire\\
+Notificateur & SMS, WhatsApp, e-mail simulés & Canal en mémoire\\
+Horloge, Transaction & Horloge de Ouagadougou, transaction JDBC & Heure fixe, exécution directe\\
+PaiementMobile, HacheurPin, Tirage & Simulateur, PBKDF2, aléa sécurisé & Valeurs prévisibles\\
+Alea, CodeQr, RenduRecu & Aléa sécurisé, ZXing, PDFBox & Mêmes bibliothèques, aléa sécurisé\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Vérification des dépendances}
+\texttt{ArchitectureTest} refuse dans le cœur tout import autre que \texttt{java.time}, \texttt{java.util} et le cœur lui-même. Il joue le rôle d'import-linter. \texttt{CloisonnementAdaptateursTest} interdit aux adaptateurs entrants et sortants de s'importer. L'analyse \texttt{jdeps} confirme que les trois paquets du cœur ne dépendent que de \texttt{java.base} (rapport complet : \texttt{docs/qualite/dependances.txt}).
+
+\subsection{Décisions d'architecture (ADR)}
+\begin{tabularx}{\linewidth}{lY}
+\toprule
+\rowcolor{teinte}
+\textbf{ADR} & \textbf{Décision et motif}\\
+\midrule
+001 & \textbf{Java au lieu de Python, Flask et SQLAlchemy} : choix du groupe, autorisé par l'encadrant. Le serveur HTTP du JDK, JDBC, JUnit et un test d'architecture remplacent Flask, SQLAlchemy, pytest et import-linter. PostgreSQL, l'hexagonale et le Kanban sont conservés. Limite : la comparaison avec les groupes jumeaux mêle langage et architecture.\\
+002 & Un seul projet Maven, le cœur dans \texttt{src/domaine} ; sa frontière est vérifiée par un test.\\
+003 & Serveur HTTP du JDK et pages générées en Java, sans JavaScript.\\
+004 & Opérations en ajout seul, garanties par la base (RG10).\\
+005 & File d'attente dans une table, sans Redis.\\
+006 & Verrou \texttt{SELECT \ldots\ FOR UPDATE} par tontine contre les doubles saisies.\\
+007 & La cotisation est une \texttt{Operation} typée, pour un journal unique.\\
+008 & Reçus vérifiables : instantané en ajout seul, état recalculé à chaque consultation ; photo du QR envoyée au serveur, sans JavaScript.\\
+009 & Code PIN facultatif à l'inscription, choisi à la première connexion.\\
+\bottomrule
+\end{tabularx}
+
+\section{Réalisation}
+\subsection{Socle F1 à F4}
+\begin{itemize}
+\item \textbf{F1} : création de tontine, inscription, modification et désactivation avant le cycle, rôles.
+\item \textbf{F2} : cotisation en espèces ou Mobile Money avec référence, état par période, pénalité, correction.
+\item \textbf{F3} : tirage au sort ou ordre choisi, historique des changements, calendrier, versement.
+\item \textbf{F4} : téléphone et PIN haché, blocage, contrôle du rôle à chaque action.
+\end{itemize}
+\subsection{F6 — Notifications multicanal}
+Rappel la veille, relance manuelle des impayés (une fois par jour et par membre), alerte de retard, annonce du bénéficiaire et confirmation. Les messages entrent dans une file, tiennent en 160 caractères, partent sur le canal préféré puis sur les autres, avec 3 tentatives au plus. Une clé unique empêche les doublons et un message en échec peut être renvoyé. Ajouter un canal ne modifie aucun fichier du cœur : une ligne dans \texttt{Composition.java} suffit.
+\subsection{F10 — Accès USSD}
+Code \texttt{*144*88\#} en page web ou en console : PIN, menu (solde, échéance, bénéficiaire, paiement, dernier reçu et, pour la présidence, vérification d'un code), confirmation, résultat. Écrans de 182 caractères au plus, expiration après 60 secondes.
+\subsection{FasoVerify — Reçus vérifiables (bonus)}
+Une capture d'écran de paiement se falsifie facilement. Chaque cotisation encaissée et chaque pénalité réglée produit donc un reçu portant un numéro, un code et un QR code, téléchargeable en PDF A5. La présidence le vérifie en saisissant le code ou en important une photo du QR code ; la réponse vient de la base : confirmé, annulé ou corrigé, ou introuvable. Après dix essais introuvables en dix minutes, la vérification se bloque un moment.
+\newpage
+\subsection{Écrans réalisés}
+L'interface s'adapte au téléphone comme à l'ordinateur, sans JavaScript.
+\begin{center}
+\ecran{05-calendrier}{Calendrier}\hfill\ecran{12-recu}{Reçu de paiement}\hfill\ecran{11-ussd-recu}{Dernier reçu par USSD}
+\end{center}
+\begin{center}
+\fbox{\includegraphics[width=0.7\linewidth]{images/bureau-cotisations.png}}\\[2pt]\small Sur ordinateur : suivi d'une période et relance des impayés
+\end{center}
+
+\section{Conduite en Kanban}
+Tableau à six colonnes : À faire, Analyse, En cours, Revue, Test, Terminé. Limites : 2 cartes en cours, 2 en revue. Une carte n'est tirée que si une place est libre ; l'auteur ne relit pas sa propre carte ; 15 minutes par séance vont aux cartes bloquées. Tableau du groupe : \trello. Il compte 32 cartes ; son journal commence le 25/12/2026. Les cartes C21 et C23 (fiches comparatives) sont abandonnées sur indication de l'encadrant.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+\rowcolor{teinte}
+\textbf{Mesure au 28/12/2026} & \textbf{Valeur} & \textbf{Cartes}\\
+\midrule
+Lead time moyen (création à « Terminé ») & 70,08 h (2,92 j) & 12\\
+Cycle time strict (« En cours » à « Terminé ») & non calculable & 0\\
+Première phase active observée à « Terminé » (remplacement) & 62,36 h (2,60 j) & 7\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\includegraphics[width=0.64\linewidth]{images/flux-cumule.png}\\\small Diagramme de flux cumulé\end{center}
+
+\begin{center}\includegraphics[width=0.58\linewidth]{images/kanban-28-12.png}\\\small Capture du 28/12, après correction des échéances\end{center}
+
+\textbf{Lecture honnête du flux.} Aucun relevé n'existe avant le 25/12. Les états des 26 et 27 sont inchangés, puis les 12 cartes sont passées à « Terminé » en une seule mise à jour le 28 : ces délais reflètent la tenue du tableau, pas le temps de travail. Aucune des 12 cartes n'a de passage « En cours » enregistré. \textbf{Amélioration retenue :} déplacer chaque carte au moment où le travail change d'état et respecter les limites à chaque mouvement.
+
+\section{Tests}
+\subsection{Résultats}
+Le cœur est testé avec des adaptateurs en mémoire, sans base ni serveur ; le scénario et les pages web utilisent PostgreSQL. Exécution GitHub Actions n° 51852114832 (26/12/2026), réussie sous Linux et Windows, sans test ignoré :
+
+\begin{tabularx}{\linewidth}{Yrr}
+\toprule
+\rowcolor{teinte}
+\textbf{Suite} & \textbf{Tests} & \textbf{Réussis}\\
+\midrule
+Règles de gestion RG01 à RG11 et cas associés & 23 & 23\\
+Tests complémentaires RG01 & 3 & 3\\
+Notifications (F6) & 7 & 7\\
+Menu USSD (F10) & 6 & 6\\
+Reçus et QR code (FasoVerify) & 9 & 9\\
+Architecture et cloisonnement & 3 & 3\\
+Scénario Song-Taaba de bout en bout & 1 & 1\\
+Pages web : connexion, jeton, rôles, échappement, reçu & 5 & 5\\
+Authentification, autorisations, sécurité HTML, service de notifications & 25 & 25\\
+\midrule
+\textbf{Total} & \textbf{82} & \textbf{82}\\
+\bottomrule
+\end{tabularx}
+
+\vspace{-4pt}
+\subsection{Scénario Song-Taaba}
+12 membres inscrits et 13\textsuperscript{e} refusé ; tirage ; période 1 payée et 60\,000~FCFA versés ; Salif paie 3 jours après et doit 500~FCFA ; versement de la période 3 bloqué ; doublon refusé et correction inverse ; versement tenté par un membre refusé.
+
+\subsection{Comment tester l'application}
+\textbf{Tests automatiques :} \texttt{test.bat} (Windows) ou \texttt{./test.sh}, sur la base \texttt{fasotontine\_test}, dont les tables sont effacées (réglages dans le \texttt{README.md}).\par
+\textbf{Essai à la main :} lancer \texttt{lancer.bat} ou \texttt{./lancer.sh}, ouvrir \texttt{http://localhost:7070}, puis suivre ces étapes.
+
+\begin{tabularx}{\linewidth}{YY}
+\toprule
+\rowcolor{teinte}
+\textbf{À faire} & \textbf{Résultat attendu}\\
+\midrule
+Première connexion, puis tontine de 3 membres & Compte présidence créé\\
+Inscrire deux membres, puis un de plus & Le quatrième est refusé\\
+Tirer au sort avant tout paiement & Un tour par membre\\
+Encaisser un membre, puis relancer & Un reçu ; deux relances\\
+Verser la cagnotte & Versement bloqué\\
+Encaisser les deux autres, puis verser & Versement accepté\\
+Vérifier le code d'un reçu & « Paiement confirmé »\\
+Menu USSD : \texttt{*144*88\#}, PIN, choix 5 & Dernier reçu affiché\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Anomalies et limites connues}
+\begin{itemize}
+\item Un membre de plusieurs tontines a un écran USSD de plus (le choix de la tontine).
+\item Sessions en mémoire ; pas de HTTPS intégré ; pas de réserve de connexions.
+\item Pas de vérification du numéro par SMS : sans PIN initial, un tiers connaissant le numéro pourrait créer le compte avant son titulaire.
+\item Non testé : macOS, montée en charge, lecture d'un QR code photographié par un vrai téléphone, recette complète sur une machine physique neuve.
+\end{itemize}
+
+\section{Conclusion}
+Le socle, F6 et F10 sont livrés, avec des reçus vérifiables en plus. Avant un usage réel : vrai fournisseur SMS, HTTPS et sessions persistantes.
+\end{document}
